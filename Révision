@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<title>Les Révisions du Collège — Objectif Brevet</title>
+<style>
+:root{--bg:#f6f7f9;--paper:#fff;--ink:#202632;--muted:#687181;--line:#e6e9ee;--accent:#465d82;--soft:#edf1f7;--good:#e7f4ec;--bad:#faeaea;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1120px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;letter-spacing:-.04em;font-size:19px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em;font-weight:700}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button,.tab{border:0;background:transparent;padding:9px 12px;border-radius:10px;color:var(--muted);font-weight:650}nav button.active,nav button:hover,.tab.active{background:var(--soft);color:var(--ink)}
+main{max-width:1120px;margin:32px auto;padding:0 22px 60px}.hero{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,5vw,52px);display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:800;color:var(--accent)}h1{font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-.055em;margin:12px 0 15px}h2{font-size:25px;letter-spacing:-.035em;margin:0 0 8px}h3{margin:0 0 6px;font-size:17px}.muted{color:var(--muted)}.hero p{max-width:560px;color:var(--muted);margin:0 0 22px}
+.primary,.secondary,.ghost{border:1px solid var(--ink);border-radius:11px;padding:11px 16px;font-weight:700}.primary{background:var(--ink);color:#fff}.secondary{background:#fff;color:var(--ink);border-color:var(--line)}.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.hero-box{background:var(--soft);border-radius:18px;padding:22px}.hero-box strong{font-size:34px;display:block;letter-spacing:-.05em}.hero-box span{color:var(--muted);font-size:13px}
+.section{margin-top:34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:19px}.subject{display:flex;gap:13px;align-items:center}.symbol{width:44px;height:44px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:22px;flex:none}.card p{color:var(--muted);font-size:14px;margin:7px 0 14px}.card button{margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#fff;border:1px solid var(--line);padding:16px;border-radius:15px}.stat strong{font-size:25px;display:block}.stat span{font-size:13px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:16px}.hidden{display:none!important}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;color:var(--muted)}.pill.active{background:var(--soft);color:var(--ink);border-color:#d7deea}
+.question{font-size:19px;font-weight:750;margin:12px 0}.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;background:#fff}.answer:hover{border-color:var(--accent)}.answer.correct{background:var(--good);border-color:#8fc5a3}.answer.wrong{background:var(--bad);border-color:#d99b9b}
+.progress{height:8px;background:#edf0f3;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0}
+.flashcard{min-height:180px;background:var(--soft);border-radius:16px;padding:28px;display:grid;place-items:center;text-align:center;cursor:pointer}.flashcard strong{font-size:23px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.task input{width:auto}.task.done span{text-decoration:line-through;color:var(--muted)}
+footer{max-width:1120px;margin:auto;padding:20px 22px 40px;color:var(--muted);font-size:13px}
+.notice{background:#f7f8fb;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--muted);font-size:13px}
+@media(max-width:760px){.top{align-items:flex-start;flex-direction:column}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){main{margin-top:18px;padding:0 14px 40px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand">Les Révisions du Collège <small>OBJECTIF BREVET</small></div>
+  <nav aria-label="Navigation principale">
+    <button class="active" data-page="accueil">Accueil</button><button data-page="cours">Cours</button><button data-page="quiz">Quiz</button><button data-page="cartes">Flashcards</button><button data-page="planning">Planning</button><button data-page="progression">Progression</button>
+  </nav>
+</div></header>
+<main>
+<section id="accueil" class="page">
+  <div class="hero">
+    <div><div class="eyebrow">APPRENDRE • S'ENTRAÎNER • PROGRESSER</div><h1>Révise à ton rythme.</h1><p>Tes révisions du collège réunies au même endroit : cours essentiels, quiz, flashcards et organisation pour préparer le brevet sereinement.</p><button class="primary" onclick="showPage('cours')">Commencer à réviser</button></div>
+    <div class="hero-box"><span>TON ESPACE DE RÉVISION</span><strong id="homeScore">0</strong><span>bonne(s) réponse(s) enregistrée(s)</span><div class="progress" style="margin-top:17px"><span id="homeProgress"></span></div></div>
+  </div>
+  <div class="section"><div class="section-head"><div><div class="eyebrow">LES MATIÈRES</div><h2>Par quoi on commence ?</h2></div></div>
+    <div class="grid">
+      <article class="card"><div class="subject"><div class="symbol">📐</div><div><h3>Mathématiques</h3><span class="muted">Nombres, calculs, géométrie</span></div></div><p>Revois les notions et entraîne-toi avec des questions.</p><button class="secondary" onclick="openSubject('Mathématiques')">Voir les ressources</button></article>
+      <article class="card"><div class="subject"><div class="symbol">📖</div><div><h3>Français</h3><span class="muted">Grammaire, lecture, écriture</span></div></div><p>Travaille la langue, les textes et la méthode.</p><button class="secondary" onclick="openSubject('Français')">Voir les ressources</button></article>
+      <article class="card"><div class="subject"><div class="symbol">🌍</div><div><h3>Histoire-Géo-EMC</h3><span class="muted">Repères et citoyenneté</span></div></div><p>Mémorise les repères et comprends les notions clés.</p><button class="secondary" onclick="openSubject('Histoire-Géo-EMC')">Voir les ressources</button></article>
+      <article class="card"><div class="subject"><div class="symbol">⚗️</div><div><h3>Physique-Chimie</h3><span class="muted">Matière, énergie, signaux</span></div></div><p>Retrouve les définitions et les formules utiles.</p><button class="secondary" onclick="openSubject('Physique-Chimie')">Voir les ressources</button></article>
+      <article class="card"><div class="subject"><div class="symbol">🧬</div><div><h3>SVT</h3><span class="muted">Le vivant et la planète</span></div></div><p>Révise les mécanismes et le vocabulaire scientifique.</p><button class="secondary" onclick="openSubject('SVT')">Voir les ressources</button></article>
+      <article class="card"><div class="subject"><div class="symbol">💻</div><div><h3>Technologie</h3><span class="muted">Objets et systèmes</span></div></div><p>Comprends les systèmes techniques et le numérique.</p><button class="secondary" onclick="openSubject('Technologie')">Voir les ressources</button></article>
+    </div>
+  </div>
+  <div class="section"><div class="section-head"><div><div class="eyebrow">TON SUIVI</div><h2>Un petit pas chaque jour</h2></div></div><div class="stats"><div class="stat"><strong id="statAnswers">0</strong><span>réponses justes</span></div><div class="stat"><strong id="statQuizzes">0</strong><span>questions tentées</span></div><div class="stat"><strong id="statTasks">0</strong><span>tâches terminées</span></div></div></div>
+</section>
+<section id="cours" class="page hidden">
+  <div class="eyebrow">FICHES DE RÉVISION</div><h2>Les cours</h2><p class="muted">Choisis une matière. Les fiches ci-dessous sont des rappels de départ à compléter avec ton cours et le programme de ta classe.</p>
+  <div class="toolbar" id="subjectTabs"></div><div id="courseContent" class="panel"></div>
+  <p class="notice">Conseil : vérifie toujours les notions avec ton professeur et ton programme officiel. Cette première version contient des fiches de démonstration, pas un cours complet.</p>
+</section>
+<section id="quiz" class="page hidden">
+  <div class="eyebrow">ENTRAÎNEMENT</div><h2>Quiz rapide</h2><p class="muted">Réponds aux questions et découvre ton résultat immédiatement.</p>
+  <div class="toolbar"><select id="quizSubject" aria-label="Choisir une matière" onchange="startQuiz()"><option value="Toutes">Toutes les matières</option><option>Mathématiques</option><option>Français</option><option>Histoire-Géo-EMC</option><option>Physique-Chimie</option><option>SVT</option></select></div>
+  <div class="panel" id="quizBox"></div>
+</section>
+<section id="cartes" class="page hidden">
+  <div class="eyebrow">MÉMORISATION</div><h2>Flashcards</h2><p class="muted">Essaie de répondre dans ta tête, puis clique sur la carte pour afficher la réponse.</p>
+  <div class="toolbar"><select id="flashSubject" onchange="flashIndex=0;renderFlash()"><option value="Toutes">Toutes les matières</option><option>Mathématiques</option><option>Français</option><option>Histoire-Géo-EMC</option><option>Physique-Chimie</option><option>SVT</option></select></div>
+  <div class="panel"><div class="muted" id="flashCount"></div><div class="flashcard" id="flashCard" onclick="flipFlash()"><strong>Chargement…</strong></div><div class="toolbar" style="justify-content:space-between"><button class="secondary" onclick="moveFlash(-1)">← Précédente</button><button class="primary" onclick="moveFlash(1)">Suivante →</button></div></div>
+</section>
+<section id="planning" class="page hidden">
+  <div class="eyebrow">ORGANISATION</div><h2>Mon planning</h2><p class="muted">Ajoute tes petites séances de révision et coche-les quand elles sont terminées.</p>
+  <div class="panel"><label for="taskText">Nouvelle tâche</label><input id="taskText" placeholder="Ex. Revoir les fractions pendant 20 min"><div class="toolbar"><button class="primary" onclick="addTask()">Ajouter au planning</button></div><div id="taskList"></div></div>
+</section>
+<section id="progression" class="page hidden">
+  <div class="eyebrow">ENCOURAGEMENTS</div><h2>Ma progression</h2><p class="muted">Tes résultats sont enregistrés uniquement dans ce navigateur sur cet appareil.</p>
+  <div class="stats"><div class="stat"><strong id="pAnswers">0</strong><span>bonnes réponses</span></div><div class="stat"><strong id="pTotal">0</strong><span>questions tentées</span></div><div class="stat"><strong id="pRate">0%</strong><span>réussite</span></div></div>
+  <div class="panel"><h3>Conseil de révision</h3><p id="progressTip" class="muted">Commence par un quiz pour voir où tu en es.</p><button class="secondary" onclick="showPage('quiz')">Faire un quiz</button></div>
+  <div class="panel"><h3>Réinitialiser mes données</h3><p class="muted">Cette action efface les résultats et les tâches enregistrés sur cet appareil.</p><button class="ghost" onclick="resetData()">Effacer ma progression</button></div>
+</section>
+</main>
+<footer>Les Révisions du Collège • Site gratuit de démonstration. Les données restent dans le navigateur ; aucun compte n'est créé.</footer>
+<script>
+const subjects={
+"Mathématiques":{icon:"📐",desc:"Calcul, nombres et géométrie",notes:[["Fractions","Une fraction représente une ou plusieurs parts d'une unité. Pour additionner deux fractions, on les met au même dénominateur."],["Proportionnalité","Deux grandeurs sont proportionnelles si l'on passe de l'une à l'autre en multipliant toujours par le même nombre, appelé coefficient de proportionnalité."],["Théorème de Pythagore","Dans un triangle rectangle, le carré de la longueur de l'hypoténuse est égal à la somme des carrés des deux autres côtés : a² + b² = c²."]]},
+"Français":{icon:"📖",desc:"Langue, lecture et expression",notes:[["Nature et fonction","La nature indique ce qu'est un mot (nom, verbe, adjectif…). La fonction indique son rôle dans la phrase (sujet, COD, complément…)."],["Figures de style","Une comparaison rapproche deux éléments avec un outil de comparaison. Une métaphore rapproche deux éléments sans outil de comparaison."],["Accord du participe passé","Avec l'auxiliaire être, le participe passé s'accorde généralement avec le sujet. Avec avoir, il s'accorde avec le COD si celui-ci est placé avant le verbe."]]},
+"Histoire-Géo-EMC":{icon:"🌍",desc:"Repères, territoires et citoyenneté",notes:[["La Ve République","La Constitution de 1958 fonde la Ve République. Le président de la République est le chef de l'État."],["La Seconde Guerre mondiale","La Seconde Guerre mondiale se déroule de 1939 à 1945. Elle oppose notamment les Alliés aux puissances de l'Axe."],["La citoyenneté","Être citoyen, c'est disposer de droits et respecter des devoirs. En France, le droit de vote s'exerce à partir de 18 ans sous conditions."]]},
+"Physique-Chimie":{icon:"⚗️",desc:"Matière, énergie et signaux",notes:[["Masse et volume","La masse mesure la quantité de matière et s'exprime souvent en kilogrammes (kg) ou grammes (g). Le volume mesure l'espace occupé."],["Circuit électrique","Dans un circuit en série, les dipôles sont placés les uns à la suite des autres. Un circuit doit être fermé pour que le courant circule."],["Vitesse","La vitesse moyenne se calcule avec la relation v = d ÷ t : distance divisée par durée."]]},
+"SVT":{icon:"🧬",desc:"Le vivant et l'environnement",notes:[["Cellule","La cellule est l'unité de base du vivant. Certains êtres vivants sont constitués d'une seule cellule, d'autres de nombreuses cellules."],["ADN","L'ADN porte une information génétique. Il est organisé en chromosomes dans le noyau des cellules humaines."],["Écosystème","Un écosystème comprend un milieu de vie, les êtres vivants qui l'occupent et les interactions entre eux."]]},
+"Technologie":{icon:"💻",desc:"Objets et systèmes techniques",notes:[["Objet technique","Un objet technique est conçu ou fabriqué par l'être humain pour répondre à un besoin."],["Algorithme","Un algorithme est une suite ordonnée d'instructions permettant de résoudre un problème ou d'effectuer une tâche."]]}}
+const questions=[
+{ s:"Mathématiques",q:"Dans un triangle rectangle, quel théorème relie les longueurs des trois côtés ?",a:["Théorème de Thalès","Théorème de Pythagore","Théorème de Fermat"],c:1,e:"Le théorème de Pythagore relie l'hypoténuse et les deux autres côtés."},
+{ s:"Mathématiques",q:"Combien vaut 25 % de 80 ?",a:["10","20","25"],c:1,e:"25 % correspond à un quart : 80 ÷ 4 = 20."},
+{ s:"Français",q:"Quel est le sujet dans « Les élèves révisent » ?",a:["Les élèves","révisent","Les"],c:0,e:"« Les élèves » effectue l'action : c'est le sujet."},
+{ s:"Français",q:"Quelle figure de style utilise « comme » pour rapprocher deux éléments ?",a:["Une métaphore","Une comparaison","Une personnification"],c:1,e:"La comparaison utilise un outil comme « comme », « tel » ou « semblable à »."},
+{ s:"Histoire-Géo-EMC",q:"En quelle année commence la Ve République ?",a:["1945","1958","1962"],c:1,e:"La Constitution de la Ve République date de 1958."},
+{ s:"Histoire-Géo-EMC",q:"En quelle année se termine la Seconde Guerre mondiale ?",a:["1939","1944","1945"],c:2,e:"La Seconde Guerre mondiale se termine en 1945."},
+{ s:"Physique-Chimie",q:"Quelle est l'unité de la masse dans le système international ?",a:["Le kilogramme","Le litre","Le mètre"],c:0,e:"L'unité SI de masse est le kilogramme (kg)."},
+{ s:"SVT",q:"Quelle molécule porte l'information génétique ?",a:["L'eau","L'ADN","Le glucose"],c:1,e:"L'ADN porte l'information génétique."}
+];
+const cards=[
+["Mathématiques","Que dit le théorème de Pythagore ?","Dans un triangle rectangle : a² + b² = c², où c est l'hypoténuse."],
+["Mathématiques","Comment calculer une vitesse moyenne ?","vitesse = distance ÷ durée."],
+["Français","Qu'est-ce qu'un sujet ?","Le mot ou groupe de mots qui indique qui fait l'action ou de qui l'on parle."],
+["Français","Qu'est-ce qu'une métaphore ?","Une comparaison sans outil de comparaison explicite."],
+["Histoire-Géo-EMC","En quelle année est fondée la Ve République ?","En 1958."],
+["Histoire-Géo-EMC","Quelles sont les dates de la Seconde Guerre mondiale ?","1939 à 1945."],
+["Physique-Chimie","Quelle est l'unité SI de la masse ?","Le kilogramme (kg)."],
+["SVT","Quel est le rôle de l'ADN ?","Il porte l'information génétique."]
+];
+let data=JSON.parse(localStorage.getItem("revisionData")||'{"right":0,"total":0,"tasks":[]}');
+function save(){localStorage.setItem("revisionData",JSON.stringify(data));updateStats()}
+function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));if(id==="cours")renderCourses();if(id==="quiz")startQuiz();if(id==="cartes")renderFlash();if(id==="planning")renderTasks();updateStats();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function openSubject(s){showPage("cours");selectedSubject=s;renderCourses()}
+let selectedSubject="Mathématiques";
+function renderCourses(){document.getElementById("subjectTabs").innerHTML=Object.keys(subjects).map(s=>`<button class="pill ${s===selectedSubject?'active':''}" onclick="selectedSubject='${s}';renderCourses()">${subjects[s].icon} ${s}</button>`).join("");let x=subjects[selectedSubject];document.getElementById("courseContent").innerHTML=`<div class="subject"><div class="symbol">${x.icon}</div><div><h3>${selectedSubject}</h3><span class="muted">${x.desc}</span></div></div>`+x.notes.map(n=>`<div style="border-top:1px solid var(--line);margin-top:17px;padding-top:15px"><h3>${n[0]}</h3><p class="muted">${n[1]}</p></div>`).join("")}
+let quizList=[],quizPos=0,quizLocked=false;
+function startQuiz(){let s=document.getElementById("quizSubject").value;quizList=questions.filter(q=>s==="Toutes"||q.s===s);quizPos=0;quizLocked=false;renderQuestion()}
+function renderQuestion(){let box=document.getElementById("quizBox");if(quizPos>=quizList.length){box.innerHTML=`<h3>Quiz terminé !</h3><p class="muted">Bravo pour ton entraînement. Tu peux recommencer pour progresser.</p><button class="primary" onclick="startQuiz()">Recommencer</button>`;return}let q=quizList[quizPos];box.innerHTML=`<div class="muted">Question ${quizPos+1} sur ${quizList.length} • ${q.s}</div><div class="progress" style="margin:12px 0"><span style="width:${quizPos/quizList.length*100}%"></span></div><div class="question">${q.q}</div><div class="answers">${q.a.map((a,i)=>`<button class="answer" onclick="answerQuestion(${i})">${a}</button>`).join("")}</div><p id="feedback" class="muted" aria-live="polite"></p><button id="nextQ" class="primary hidden" onclick="quizPos++;quizLocked=false;renderQuest
