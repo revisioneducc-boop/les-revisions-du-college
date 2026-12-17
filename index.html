@@ -86,7 +86,7 @@ footer{max-width:1120px;margin:auto;padding:20px 22px 40px;color:var(--muted);fo
 <script>
 const subjects={
 "Mathématiques":{icon:"📐",desc:"Calcul, nombres et géométrie",notes:[["Fractions","Une fraction représente une ou plusieurs parts d'une unité. Pour additionner deux fractions, on les met au même dénominateur."],["Proportionnalité","Deux grandeurs sont proportionnelles si l'on passe de l'une à l'autre en multipliant toujours par le même nombre, appelé coefficient de proportionnalité."],["Théorème de Pythagore","Dans un triangle rectangle, le carré de la longueur de l'hypoténuse est égal à la somme des carrés des deux autres côtés : a² + b² = c²."]]},
-"Français":{icon:"📖",desc:"Langue, lecture et expression",notes:[["Nature et fonction","La nature indique ce qu'est un mot (nom, verbe, adjectif…). La fonction indique son rôle dans la phrase (sujet, COD, complément…)."],["Figures de style","Une comparaison rapproche deux éléments avec un outil de comparaison. Une métaphore rapproche deux éléments sans outil de comparaison."],["Accord du participe passé","Avec l'auxiliaire être, le participe passé s'accorde généralement avec le sujet. Avec avoir, il s'accorde avec le COD si celui-ci est placé avant le verbe."]]},
+"Français":{icon:"📖",desc:"Langue, lecture et expression",notes:[["Nature et fonction","La nature indique ce qu'est un mot (nom, verbe, adjectif…). La fonction indique son rôle dans la phrase (sujet, COD, complément…)."],["Figures de style","Une comparaison rapproche deux éléments avec un outil de comparaison. Une métaphore rapproche deux éléments sans outil de comparaison."],["Accord du participe passé","Avec l'auxiliaire être, le participe passé s'accorde généralement avec le sujet. Avec avoir, il s'accorde avec le COD si celui-ci est placé avant le verbe."],["Les valeurs du présent","<strong>Présent d'énonciation</strong> : action en cours au moment où l'on parle. Ex. : « Je lis cette fiche. »<br><strong>Présent d'habitude (itératif)</strong> : action répétée, souvent signalée par « souvent », « tous les jours » ou « chaque matin ». Ex. : « Je vais au collège tous les jours. »<br><strong>Présent de vérité générale</strong> : fait considéré comme toujours vrai. Ex. : « La Terre tourne autour du Soleil. »<br><strong>Présent de narration</strong> : présent utilisé dans un récit au passé pour rendre l'action plus vivante. Ex. : « Il marchait, soudain il s'arrête. »<br><strong>Selon le contexte</strong>, le présent peut évoquer une action imminente (« J'arrive dans cinq minutes ») ou toute récente (« Je viens de finir »).<br><strong>Attention :</strong> ne pas confondre avec le futur simple : « Je fais » (présent) / « Je ferai » (futur)."]]},
 "Histoire-Géo-EMC":{icon:"🌍",desc:"Repères, territoires et citoyenneté",notes:[["La Ve République","La Constitution de 1958 fonde la Ve République. Le président de la République est le chef de l'État."],["La Seconde Guerre mondiale","La Seconde Guerre mondiale se déroule de 1939 à 1945. Elle oppose notamment les Alliés aux puissances de l'Axe."],["La citoyenneté","Être citoyen, c'est disposer de droits et respecter des devoirs. En France, le droit de vote s'exerce à partir de 18 ans sous conditions."]]},
 "Physique-Chimie":{icon:"⚗️",desc:"Matière, énergie et signaux",notes:[["Masse et volume","La masse mesure la quantité de matière et s'exprime souvent en kilogrammes (kg) ou grammes (g). Le volume mesure l'espace occupé."],["Circuit électrique","Dans un circuit en série, les dipôles sont placés les uns à la suite des autres. Un circuit doit être fermé pour que le courant circule."],["Vitesse","La vitesse moyenne se calcule avec la relation v = d ÷ t : distance divisée par durée."]]},
 "SVT":{icon:"🧬",desc:"Le vivant et l'environnement",notes:[["Cellule","La cellule est l'unité de base du vivant. Certains êtres vivants sont constitués d'une seule cellule, d'autres de nombreuses cellules."],["ADN","L'ADN porte une information génétique. Il est organisé en chromosomes dans le noyau des cellules humaines."],["Écosystème","Un écosystème comprend un milieu de vie, les êtres vivants qui l'occupent et les interactions entre eux."]]},
@@ -120,4 +120,82 @@ let selectedSubject="Mathématiques";
 function renderCourses(){document.getElementById("subjectTabs").innerHTML=Object.keys(subjects).map(s=>`<button class="pill ${s===selectedSubject?'active':''}" onclick="selectedSubject='${s}';renderCourses()">${subjects[s].icon} ${s}</button>`).join("");let x=subjects[selectedSubject];document.getElementById("courseContent").innerHTML=`<div class="subject"><div class="symbol">${x.icon}</div><div><h3>${selectedSubject}</h3><span class="muted">${x.desc}</span></div></div>`+x.notes.map(n=>`<div style="border-top:1px solid var(--line);margin-top:17px;padding-top:15px"><h3>${n[0]}</h3><p class="muted">${n[1]}</p></div>`).join("")}
 let quizList=[],quizPos=0,quizLocked=false;
 function startQuiz(){let s=document.getElementById("quizSubject").value;quizList=questions.filter(q=>s==="Toutes"||q.s===s);quizPos=0;quizLocked=false;renderQuestion()}
-function renderQuestion(){let box=document.getElementById("quizBox");if(quizPos>=quizList.length){box.innerHTML=`<h3>Quiz terminé !</h3><p class="muted">Bravo pour ton entraînement. Tu peux recommencer pour progresser.</p><button class="primary" onclick="startQuiz()">Recommencer</button>`;return}let q=quizList[quizPos];box.innerHTML=`<div class="muted">Question ${quizPos+1} sur ${quizList.length} • ${q.s}</div><div class="progress" style="margin:12px 0"><span style="width:${quizPos/quizList.length*100}%"></span></div><div class="question">${q.q}</div><div class="answers">${q.a.map((a,i)=>`<button class="answer" onclick="answerQuestion(${i})">${a}</button>`).join("")}</div><p id="feedback" class="muted" aria-live="polite"></p><button id="nextQ" class="primary hidden" onclick="quizPos++;quizLocked=false;renderQuest
+function renderQuestion(){
+  const box=document.getElementById("quizBox");
+  if(quizPos>=quizList.length){box.innerHTML=`<h3>Quiz terminé !</h3><p class="muted">Bravo pour ton entraînement. Tu peux recommencer pour progresser.</p><button class="primary" onclick="startQuiz()">Recommencer</button>`;return}
+  const q=quizList[quizPos];
+  box.innerHTML=`<div class="muted">Question ${quizPos+1} sur ${quizList.length} • ${q.s}</div><div class="progress" style="margin:12px 0"><span style="width:${quizPos/quizList.length*100}%"></span></div><div class="question">${q.q}</div><div class="answers">${q.a.map((a,i)=>`<button class="answer" onclick="answerQuestion(${i})">${a}</button>`).join("")}</div><p id="feedback" class="muted" aria-live="polite"></p><button id="nextQ" class="primary hidden" onclick="quizPos++;quizLocked=false;renderQuestion()">Question suivante</button>`;
+}
+function answerQuestion(index){
+  if(quizLocked)return;
+  quizLocked=true;
+  const q=quizList[quizPos];
+  const answers=document.querySelectorAll("#quizBox .answer");
+  answers[q.c].classList.add("correct");
+  if(index===q.c){data.right++;document.getElementById("feedback").textContent="Bonne réponse ! "+q.e}
+  else{answers[index].classList.add("wrong");document.getElementById("feedback").textContent="Ce n'est pas la bonne réponse. "+q.e}
+  data.total++;
+  document.getElementById("nextQ").classList.remove("hidden");
+  save();
+}
+let flashIndex=0,flashRevealed=false;
+function renderFlash(){
+  const subject=document.getElementById("flashSubject").value;
+  const visibleCards=cards.filter(card=>subject==="Toutes"||card[0]===subject);
+  const card=document.getElementById("flashCard");
+  if(!visibleCards.length){document.getElementById("flashCount").textContent="Aucune carte pour cette matière.";card.innerHTML="<strong>Aucune flashcard</strong>";return}
+  flashIndex=(flashIndex+visibleCards.length)%visibleCards.length;
+  document.getElementById("flashCount").textContent=`Carte ${flashIndex+1} sur ${visibleCards.length} • ${visibleCards[flashIndex][0]}`;
+  card.innerHTML=`<strong>${visibleCards[flashIndex][flashRevealed?2:1]}</strong>`;
+}
+function flipFlash(){flashRevealed=!flashRevealed;renderFlash()}
+function moveFlash(step){
+  const subject=document.getElementById("flashSubject").value;
+  const count=cards.filter(card=>subject==="Toutes"||card[0]===subject).length;
+  if(!count)return;
+  flashIndex=(flashIndex+step+count)%count;flashRevealed=false;renderFlash();
+}
+function renderTasks(){
+  const list=document.getElementById("taskList");
+  list.replaceChildren();
+  data.tasks.forEach((task,index)=>{
+    const row=document.createElement("label");
+    row.className="task"+(task.done?" done":"");
+    const checkbox=document.createElement("input");
+    checkbox.type="checkbox";checkbox.checked=task.done;
+    checkbox.addEventListener("change",()=>{task.done=checkbox.checked;save();renderTasks()});
+    const text=document.createElement("span");
+    text.textContent=task.text;
+    row.append(checkbox,text);list.append(row);
+  });
+  updateStats();
+}
+function addTask(){
+  const input=document.getElementById("taskText");
+  const text=input.value.trim();
+  if(!text)return;
+  data.tasks.push({text,done:false});input.value="";save();renderTasks();
+}
+function resetData(){
+  if(!window.confirm("Effacer les résultats et les tâches enregistrés sur cet appareil ?"))return;
+  data={right:0,total:0,tasks:[]};save();renderTasks();
+}
+function updateStats(){
+  const completed=data.tasks.filter(task=>task.done).length;
+  const rate=data.total?Math.round(data.right/data.total*100):0;
+  document.getElementById("homeScore").textContent=data.right;
+  document.getElementById("homeProgress").style.width=rate+"%";
+  document.getElementById("statAnswers").textContent=data.right;
+  document.getElementById("statQuizzes").textContent=data.total;
+  document.getElementById("statTasks").textContent=completed;
+  document.getElementById("pAnswers").textContent=data.right;
+  document.getElementById("pTotal").textContent=data.total;
+  document.getElementById("pRate").textContent=rate+"%";
+  document.getElementById("progressTip").textContent=data.total
+    ? rate>=70?"Belle progression ! Continue à réviser régulièrement.":"Revois les notions manquées, puis réessaie un quiz."
+    :"Commence par un quiz pour voir où tu en es.";
+}
+updateStats();
+</script>
+</body>
+</html>
