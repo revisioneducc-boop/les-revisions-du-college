@@ -99,16 +99,41 @@ const questions=[
 { s:"Histoire-Géo-EMC",q:"En quelle année commence la Ve République ?",a:["1945","1958","1962"],c:1,e:"La Constitution de la Ve République date de 1958."},
 { s:"Histoire-Géo-EMC",q:"En quelle année se termine la Seconde Guerre mondiale ?",a:["1939","1944","1945"],c:2,e:"La Seconde Guerre mondiale se termine en 1945."},
 { s:"Physique-Chimie",q:"Quelle est l'unité de la masse dans le système international ?",a:["Le kilogramme","Le litre","Le mètre"],c:0,e:"L'unité SI de masse est le kilogramme (kg)."},
-{ s:"SVT",q:"Quelle molécule porte l'information génétique ?",a:["L'eau","L'ADN","Le glucose"],c:1,e:"L'ADN porte l'information génétique."}
+{ s:"SVT",q:"Quelle molécule porte l'information génétique ?",a:["L'eau","L'ADN","Le glucose"],c:1,e:"L'ADN porte l'information génétique."},
+{ s:"Mathématiques",q:"Réduis : 5x² + 3x² − 2x − 4x + 7 + 1.",a:["8x² − 6x + 8","8x² + 2x + 8","8x² − 6x + 6"],c:0,e:"Regroupe les termes de même famille : 8x², −6x et 8."},
+{ s:"Mathématiques",q:"Développe 3(x + 4).",a:["3x + 4","7x","3x + 12"],c:2,e:"On distribue 3 à chaque terme : 3 × x + 3 × 4 = 3x + 12."},
+{ s:"Mathématiques",q:"Quelle identité remarquable donne (x + 3)² ?",a:["x² + 9","x² + 6x + 9","x² + 3x + 9"],c:1,e:"(a + b)² = a² + 2ab + b², donc x² + 6x + 9."},
+{ s:"Français",q:"Quelle figure de style rapproche deux éléments sans outil de comparaison ?",a:["La métaphore","La comparaison","La périphrase"],c:0,e:"La métaphore crée un rapprochement sans outil comme « comme »."},
+{ s:"Français",q:"Dans « Le vent chante », quelle figure attribue un trait humain à un élément non humain ?",a:["Une métonymie","Une personnification","Une synecdoque"],c:1,e:"La personnification attribue des caractéristiques humaines à un objet ou un animal."},
+{ s:"Français",q:"Dans « Je vais au collège tous les jours », quelle est la valeur du présent ?",a:["Présent de narration","Présent d'habitude","Présent de vérité générale"],c:1,e:"L'action se répète : c'est un présent d'habitude."},
+{ s:"Physique-Chimie",q:"Combien d'atomes d'oxygène y a-t-il dans une molécule de CO₂ ?",a:["1","2","3"],c:1,e:"Le chiffre 2 après O indique deux atomes d'oxygène."},
+{ s:"Physique-Chimie",q:"Que devient un atome qui perd un ou plusieurs électrons ?",a:["Un ion positif","Un ion négatif","Une molécule neutre"],c:0,e:"En perdant des charges négatives, il devient un ion positif."},
+{ s:"Histoire-Géo-EMC",q:"Quand l'armistice de la Première Guerre mondiale est-il signé ?",a:["11 novembre 1918","28 juin 1919","11 novembre 1919"],c:0,e:"L'armistice est signé le 11 novembre 1918 ; le traité de Versailles est signé en 1919."},
+{ s:"Histoire-Géo-EMC",q:"Que désigne la Shoah ?",a:["La bataille de Stalingrad","Le génocide des Juifs d'Europe par les nazis","Le débarquement de Normandie"],c:1,e:"La Shoah est le génocide des Juifs d'Europe par les nazis."},
+{ s:"Histoire-Géo-EMC",q:"Quelle est la médiane de la série 2, 4, 7 ?",a:["2","4","7"],c:1,e:"La série est déjà rangée : la valeur du milieu est 4."},
+{ s:"Histoire-Géo-EMC",q:"Comment calcule-t-on l'étendue d'une série statistique ?",a:["Valeur maximale − valeur minimale","Somme des valeurs ÷ effectif","Valeur la plus fréquente"],c:0,e:"L'étendue est la différence entre la valeur maximale et la valeur minimale."}
 ];
 const cards=[
 ["Mathématiques","Que dit le théorème de Pythagore ?","Dans un triangle rectangle : a² + b² = c², où c est l'hypoténuse."],
 ["Mathématiques","Comment calculer une vitesse moyenne ?","vitesse = distance ÷ durée."],
+["Mathématiques","Que signifie développer une expression ?","Transformer un produit en somme. Exemple : k(a + b) = ka + kb."],
+["Mathématiques","Comment réduire une expression ?","Regrouper les termes de même famille : termes en x², termes en x, puis nombres seuls."],
+["Mathématiques","Quelle est l'identité remarquable de (a − b)² ?","(a − b)² = a² − 2ab + b²."],
 ["Français","Qu'est-ce qu'un sujet ?","Le mot ou groupe de mots qui indique qui fait l'action ou de qui l'on parle."],
 ["Français","Qu'est-ce qu'une métaphore ?","Une comparaison sans outil de comparaison explicite."],
+["Français","Quelle différence entre comparaison et métaphore ?","La comparaison utilise un outil (comme, tel que) ; la métaphore n'en utilise pas."],
+["Français","Qu'est-ce qu'une métonymie ?","Remplacer un mot par un autre lié par une relation logique, par exemple « boire un verre »."],
+["Français","Quel est le présent d'habitude ?","Un présent qui exprime une action répétée : « Je vais au collège tous les jours. »"],
 ["Histoire-Géo-EMC","En quelle année est fondée la Ve République ?","En 1958."],
 ["Histoire-Géo-EMC","Quelles sont les dates de la Seconde Guerre mondiale ?","1939 à 1945."],
+["Histoire-Géo-EMC","Quand a lieu l'armistice de la Première Guerre mondiale ?","Le 11 novembre 1918."],
+["Histoire-Géo-EMC","Qu'est-ce que la Shoah ?","Le génocide des Juifs d'Europe par les nazis pendant la Seconde Guerre mondiale."],
+["Histoire-Géo-EMC","Comment calculer une moyenne ?","Additionner toutes les valeurs puis diviser par l'effectif."],
+["Histoire-Géo-EMC","Comment calculer l'étendue ?","Valeur maximale − valeur minimale."],
 ["Physique-Chimie","Quelle est l'unité SI de la masse ?","Le kilogramme (kg)."],
+["Physique-Chimie","Que signifie la formule H₂O ?","Une molécule composée de deux atomes d'hydrogène et d'un atome d'oxygène."],
+["Physique-Chimie","Quelles particules se trouvent dans le noyau d'un atome ?","Les protons et les neutrons."],
+["Physique-Chimie","Comment un atome devient-il un ion positif ?","Il perd un ou plusieurs électrons."],
 ["SVT","Quel est le rôle de l'ADN ?","Il porte l'information génétique."]
 ];
 let data=JSON.parse(localStorage.getItem("revisionData")||'{"right":0,"total":0,"tasks":[]}');
