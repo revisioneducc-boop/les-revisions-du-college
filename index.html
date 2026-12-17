@@ -23,7 +23,7 @@ main{max-width:1120px;margin:32px auto;padding:0 22px 60px}.hero{background:#fff
 .question{font-size:19px;font-weight:750;margin:12px 0}.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;background:#fff}.answer:hover{border-color:var(--accent)}.answer.correct{background:var(--good);border-color:#8fc5a3}.answer.wrong{background:var(--bad);border-color:#d99b9b}
 .progress{height:8px;background:#edf0f3;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0}
 .flashcard{min-height:180px;background:var(--soft);border-radius:16px;padding:28px;display:grid;place-items:center;text-align:center;cursor:pointer}.flashcard strong{font-size:23px}
-.crossword{display:grid;grid-template-columns:repeat(15,minmax(25px,38px));gap:3px;overflow-x:auto;padding:5px 0}.crossword-cell{position:relative;aspect-ratio:1}.crossword-cell input{width:100%;height:100%;padding:0;text-align:center;text-transform:uppercase;font-weight:800;border-radius:5px;border-color:#cfd6e2}.crossword-cell input:focus{outline:2px solid var(--accent);outline-offset:1px}.crossword-cell .number{position:absolute;top:1px;left:2px;font-size:9px;line-height:1;pointer-events:none;color:var(--muted)}.crossword-cell.correct input{background:var(--good);border-color:#8fc5a3}.crossword-cell.wrong input{background:var(--bad);border-color:#d99b9b}.crossword-block{background:var(--ink);border-radius:4px}.clue{border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0;background:#fff}.clue button{border:0;background:transparent;text-align:left;color:var(--ink);padding:0;width:100%}.match-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.match-row select{min-width:0}.match-row.correct select{border-color:#8fc5a3;background:var(--good)}.match-row.wrong select{border-color:#d99b9b;background:var(--bad)}.mindmap{margin:18px 0 4px;padding:12px;background:var(--soft);border-radius:14px;overflow-x:auto}.mindmap figcaption{font-weight:750;margin:0 0 8px}.mindmap svg{display:block;width:100%;min-width:620px;height:auto}.mindmap .branch{stroke:#9aa8be;stroke-width:3}.mindmap .node{fill:#fff;stroke:#cbd4e2;stroke-width:2}.mindmap .center{fill:#465d82;stroke:#465d82}.mindmap text{font:700 14px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;fill:#202632}.mindmap .center-text{fill:#fff}
+.crossword{display:grid;grid-template-columns:repeat(var(--crossword-columns,15),minmax(25px,38px));gap:3px;overflow-x:auto;padding:5px 0}.crossword-cell{position:relative;aspect-ratio:1}.crossword-cell input{width:100%;height:100%;padding:0;text-align:center;text-transform:uppercase;font-weight:800;border-radius:5px;border-color:#cfd6e2}.crossword-cell input:focus{outline:2px solid var(--accent);outline-offset:1px}.crossword-cell .number{position:absolute;top:1px;left:2px;font-size:9px;line-height:1;pointer-events:none;color:var(--muted)}.crossword-cell.correct input{background:var(--good);border-color:#8fc5a3}.crossword-cell.wrong input{background:var(--bad);border-color:#d99b9b}.crossword-block{background:var(--ink);border-radius:4px}.clue{border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0;background:#fff}.clue button{border:0;background:transparent;text-align:left;color:var(--ink);padding:0;width:100%}.match-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.match-row select{min-width:0}.match-row.correct select{border-color:#8fc5a3;background:var(--good)}.match-row.wrong select{border-color:#d99b9b;background:var(--bad)}.answer-key{margin-top:14px;padding:14px;background:var(--soft);border-radius:12px}.answer-key h4{margin:0 0 8px}.answer-key p{margin:6px 0}.mindmap{margin:18px 0 4px;padding:12px;background:var(--soft);border-radius:14px;overflow-x:auto}.mindmap figcaption{font-weight:750;margin:0 0 8px}.mindmap svg{display:block;width:100%;min-width:620px;height:auto}.mindmap .branch{stroke:#9aa8be;stroke-width:3}.mindmap .node{fill:#fff;stroke:#cbd4e2;stroke-width:2}.mindmap .center{fill:#465d82;stroke:#465d82}.mindmap text{font:700 14px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;fill:#202632}.mindmap .center-text{fill:#fff}
 input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 .task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.task input{width:auto}.task.done span{text-decoration:line-through;color:var(--muted)}
 footer{max-width:1120px;margin:auto;padding:20px 22px 40px;color:var(--muted);font-size:13px}
@@ -64,30 +64,33 @@ footer{max-width:1120px;margin:auto;padding:20px 22px 40px;color:var(--muted);fo
 </section>
 <section id="quiz" class="page hidden">
   <div class="eyebrow">ENTRAÎNEMENT</div><h2>Quiz rapide</h2><p class="muted">Réponds aux questions et découvre ton résultat immédiatement.</p>
-  <div class="toolbar"><select id="quizSubject" aria-label="Choisir une matière" onchange="startQuiz()"><option value="Toutes">Toutes les matières</option><option>Mathématiques</option><option>Français</option><option>Histoire-Géo-EMC</option><option>Physique-Chimie</option><option>SVT</option></select></div>
+  <div class="toolbar"><select id="quizSubject" aria-label="Choisir une matière" onchange="startQuiz()"><option value="Toutes">Toutes les matières</option><option>Mathématiques</option><option>Français</option><option>Histoire-Géo-EMC</option><option>Physique-Chimie</option><option>SVT</option><option>Technologie</option></select></div>
   <div class="panel" id="quizBox"></div>
 </section>
 <section id="jeux" class="page hidden">
-  <div class="eyebrow">APPRENDRE EN JOUANT</div><h2>Jeux de révision</h2><p class="muted">Entraîne-toi sur les notions de SVT : complète la grille de mots croisés ou relie chaque mot à sa définition.</p>
+  <div class="eyebrow">APPRENDRE EN JOUANT</div><h2>Jeux de révision</h2><p class="muted">Choisis une matière, joue, puis valide tes réponses pour voir le corrigé.</p>
+  <label for="gameSubject">Matière</label><select id="gameSubject" onchange="selectGameSubject()"><option>Mathématiques</option><option>Français</option><option>Histoire-Géo-EMC</option><option>Physique-Chimie</option><option>SVT</option><option>Technologie</option></select>
   <div class="toolbar"><button id="crosswordTab" class="pill active" onclick="showGame('crossword')">Mots croisés</button><button id="matchingTab" class="pill" onclick="showGame('matching')">Phrases à relier</button></div>
   <div id="crosswordPanel" class="panel">
-    <h3>Mots croisés — réactions immunitaires</h3><p class="muted">Choisis un indice pour sélectionner son mot, puis remplis les cases. Les lettres partagées se croisent.</p>
+    <h3 id="crosswordTitle">Mots croisés</h3><p class="muted">Choisis un indice pour sélectionner son mot, puis remplis les cases. Les lettres partagées se croisent.</p>
     <div id="crosswordGrid" class="crossword" role="group" aria-label="Grille de mots croisés"></div>
     <h3 style="margin-top:20px">Indices</h3><div id="crosswordClues"></div>
     <div class="toolbar"><button class="primary" onclick="checkCrossword()">Vérifier la grille</button><button class="secondary" onclick="resetCrossword()">Recommencer</button></div>
     <p id="crosswordFeedback" class="muted" aria-live="polite"></p>
+    <div id="crosswordCorrections" class="answer-key hidden" aria-live="polite"></div>
   </div>
   <div id="matchingPanel" class="panel hidden">
     <h3>Relie les mots à leur définition</h3><p class="muted">Pour chaque définition, choisis le terme qui convient.</p>
     <div id="matchingRows"></div>
     <div class="toolbar"><button class="primary" onclick="checkMatching()">Vérifier mes réponses</button><button class="secondary" onclick="renderMatching()">Recommencer</button></div>
     <p id="matchingFeedback" class="muted" aria-live="polite"></p>
+    <div id="matchingCorrections" class="answer-key hidden" aria-live="polite"></div>
   </div>
-  <p class="notice">Ces activités portent sur les réactions immunitaires étudiées en SVT en 3e. Tu peux revoir le cours dans <strong>Cours → SVT</strong>.</p>
+  <p class="notice">Les corrigés apparaissent après validation. Les notions correspondent aux fiches de cours disponibles dans chaque matière.</p>
 </section>
 <section id="cartes" class="page hidden">
   <div class="eyebrow">MÉMORISATION</div><h2>Flashcards</h2><p class="muted">Essaie de répondre dans ta tête, puis clique sur la carte pour afficher la réponse.</p>
-  <div class="toolbar"><select id="flashSubject" onchange="flashIndex=0;renderFlash()"><option value="Toutes">Toutes les matières</option><option>Mathématiques</option><option>Français</option><option>Histoire-Géo-EMC</option><option>Physique-Chimie</option><option>SVT</option></select></div>
+  <div class="toolbar"><select id="flashSubject" onchange="flashIndex=0;renderFlash()"><option value="Toutes">Toutes les matières</option><option>Mathématiques</option><option>Français</option><option>Histoire-Géo-EMC</option><option>Physique-Chimie</option><option>SVT</option><option>Technologie</option></select></div>
   <div class="panel"><div class="muted" id="flashCount"></div><div class="flashcard" id="flashCard" onclick="flipFlash()"><strong>Chargement…</strong></div><div class="toolbar" style="justify-content:space-between"><button class="secondary" onclick="moveFlash(-1)">← Précédente</button><button class="primary" onclick="moveFlash(1)">Suivante →</button></div></div>
 </section>
 <section id="planning" class="page hidden">
@@ -134,7 +137,10 @@ const questions=[
 { s:"SVT",q:"Quel leucocyte engloutit et digère certains microbes ?",a:["Le phagocyte","Le lymphocyte B","Le globule rouge"],c:0,e:"Le phagocyte réalise la phagocytose : il engloutit puis digère le microbe."},
 { s:"SVT",q:"Que produisent les lymphocytes B ?",a:["Des anticorps","Des globules rouges","Des antigènes"],c:0,e:"Les lymphocytes B produisent des anticorps spécifiques d'un antigène."},
 { s:"SVT",q:"Quel est le rôle des lymphocytes T cytotoxiques ?",a:["Détruire certaines cellules infectées","Produire des anticorps","Transporter l'oxygène"],c:0,e:"Les lymphocytes T cytotoxiques détruisent certaines cellules infectées."},
-{ s:"SVT",q:"Pourquoi une réponse immunitaire est-elle souvent plus rapide après vaccination ?",a:["Des lymphocytes mémoire persistent","Les microbes restent dans le sang","La peau devient imperméable"],c:0,e:"Des lymphocytes mémoire permettent une réponse plus rapide lors d'un nouveau contact avec le même antigène."}
+{ s:"SVT",q:"Pourquoi une réponse immunitaire est-elle souvent plus rapide après vaccination ?",a:["Des lymphocytes mémoire persistent","Les microbes restent dans le sang","La peau devient imperméable"],c:0,e:"Des lymphocytes mémoire permettent une réponse plus rapide lors d'un nouveau contact avec le même antigène."},
+{ s:"Technologie",q:"À quoi sert un algorithme ?",a:["À décrire une suite d'étapes pour résoudre un problème","À mesurer une masse","À représenter une cellule"],c:0,e:"Un algorithme est une suite ordonnée d'instructions pour réaliser une tâche ou résoudre un problème."},
+{ s:"Technologie",q:"Quel est le rôle d'un capteur dans un système technique ?",a:["Détecter ou mesurer une information","Produire toujours un mouvement","Stocker les consignes d'un programme"],c:0,e:"Un capteur détecte une grandeur ou une information de l'environnement."},
+{ s:"Technologie",q:"Pourquoi conçoit-on un objet technique ?",a:["Pour répondre à un besoin","Pour remplacer un algorithme","Pour supprimer toutes les consignes"],c:0,e:"Un objet technique est conçu ou fabriqué pour répondre à un besoin."}
 ];
 const cards=[
 ["Mathématiques","Que dit le théorème de Pythagore ?","Dans un triangle rectangle : a² + b² = c², où c est l'hypoténuse."],
@@ -162,22 +168,88 @@ const cards=[
 ["SVT","Quel est le rôle des anticorps ?","Ils se fixent spécifiquement sur un antigène et facilitent la neutralisation ou l'élimination du microbe."],
 ["SVT","Que font les lymphocytes T cytotoxiques ?","Ils détruisent certaines cellules infectées."],
 ["SVT","À quoi servent les lymphocytes mémoire ?","Ils permettent une réponse souvent plus rapide lors d'un nouveau contact avec le même antigène."],
-["SVT","Quel est le rôle de l'ADN ?","Il porte l'information génétique."]
+["SVT","Quel est le rôle de l'ADN ?","Il porte l'information génétique."],
+["Technologie","Qu'est-ce qu'un algorithme ?","Une suite ordonnée d'instructions permettant de résoudre un problème ou d'effectuer une tâche."],
+["Technologie","Quel est le rôle d'un capteur ?","Détecter ou mesurer une information sur l'environnement ou le système."],
+["Technologie","À quel besoin répond un objet technique ?","À un besoin ou une fonction d'usage définie lors de sa conception."]
 ];
-const crosswordWords=[
-  {word:"PHAGOCYTOSE",clue:"Réaction pendant laquelle un leucocyte engloutit puis digère un microbe.",row:6,col:4,direction:"across"},
-  {word:"ANTIGENE",clue:"Élément du microbe reconnu spécifiquement par des lymphocytes ou des anticorps.",row:2,col:7,direction:"down"},
-  {word:"LEUCOCYTE",clue:"Nom scientifique d'un globule blanc.",row:3,col:9,direction:"down"},
-  {word:"ANTICORPS",clue:"Molécule produite par les lymphocytes B, qui se fixe à un antigène correspondant.",row:4,col:11,direction:"down"},
-  {word:"DEFENSE",clue:"Protection de l'organisme contre les microbes : réponse immunitaire.",row:1,col:13,direction:"down"}
-];
+const crosswordData={
+  "Mathématiques":[
+    {word:"POURCENTAGE",clue:"Écriture d'une proportion sur 100."},
+    {word:"PYTHAGORE",clue:"Nom du théorème qui relie les côtés d'un triangle rectangle."},
+    {word:"FRACTION",clue:"Nombre qui représente une ou plusieurs parts d'une unité."},
+    {word:"FACTORISER",clue:"Transformer une somme en produit."},
+    {word:"DEVELOPPER",clue:"Transformer un produit en somme."}
+  ],
+  "Français":[
+    {word:"PERSONNIFICATION",clue:"Figure de style qui attribue des caractéristiques humaines à un objet ou un animal."},
+    {word:"COMPARAISON",clue:"Figure de style qui rapproche deux éléments avec un outil comme « tel » ou « comme »."},
+    {word:"METAPHORE",clue:"Rapprochement de deux éléments sans outil de comparaison."},
+    {word:"PRESENT",clue:"Temps verbal de « je lis »."},
+    {word:"SUJET",clue:"Fonction du groupe qui fait l'action ou dont on parle."}
+  ],
+  "Histoire-Géo-EMC":[
+    {word:"ARMISTICE",clue:"Accord qui arrête les combats de la Première Guerre mondiale le 11 novembre 1918."},
+    {word:"VERDUN",clue:"Ville d'une bataille majeure de 1916."},
+    {word:"ALLIES",clue:"Nom du camp comprenant notamment la France et le Royaume-Uni pendant la Seconde Guerre mondiale."},
+    {word:"TRANCHEE",clue:"Fossé creusé où les soldats se protégeaient durant la guerre de position."},
+    {word:"SHOAH",clue:"Génocide des Juifs d'Europe par les nazis."}
+  ],
+  "Physique-Chimie":[
+    {word:"ELECTRON",clue:"Particule de charge négative qui se trouve autour du noyau."},
+    {word:"MOLECULE",clue:"Assemblage constitué de plusieurs atomes."},
+    {word:"ATOME",clue:"Particule qui constitue la matière."},
+    {word:"PROTON",clue:"Particule du noyau qui porte une charge positive."},
+    {word:"OXYGENE",clue:"Élément chimique de symbole O."}
+  ],
+  "SVT":[
+    {word:"PHAGOCYTOSE",clue:"Réaction pendant laquelle un leucocyte engloutit puis digère un microbe."},
+    {word:"ANTIGENE",clue:"Élément du microbe reconnu spécifiquement par des lymphocytes ou des anticorps."},
+    {word:"LEUCOCYTE",clue:"Nom scientifique d'un globule blanc."},
+    {word:"ANTICORPS",clue:"Molécule produite par les lymphocytes B, qui se fixe à un antigène correspondant."},
+    {word:"LYMPHOCYTE",clue:"Type de leucocyte impliqué dans la réponse immunitaire adaptative."}
+  ],
+  "Technologie":[
+    {word:"ALGORITHME",clue:"Suite ordonnée d'instructions pour résoudre un problème ou effectuer une tâche."},
+    {word:"PROGRAMME",clue:"Instructions écrites dans un langage que l'ordinateur peut exécuter."},
+    {word:"CAPTEUR",clue:"Élément qui détecte une information ou une grandeur."},
+    {word:"BESOIN",clue:"Ce à quoi un objet technique est conçu pour répondre."},
+    {word:"OBJET",clue:"Élément technique conçu ou fabriqué pour répondre à un besoin."}
+  ]
+};
+let crosswordWords=[];
 const matchingPairs=[
-  {term:"Leucocyte",definition:"Nom donné aux globules blancs qui participent aux défenses de l'organisme."},
-  {term:"Phagocyte",definition:"Type de leucocyte capable d'engloutir puis de digérer certains microbes."},
-  {term:"Phagocytose",definition:"Étapes par lesquelles un phagocyte engloutit, digère et élimine les débris d'un microbe."},
-  {term:"Antigène",definition:"Élément reconnu spécifiquement par le système immunitaire."},
-  {term:"Anticorps",definition:"Molécule produite par les lymphocytes B et qui se fixe sur un antigène correspondant."},
-  {term:"Lymphocyte mémoire",definition:"Cellule qui persiste après une infection ou vaccination et aide à répondre plus rapidement au même antigène."}
+  {subject:"Mathématiques",term:"Développer",definition:"Transformer un produit en somme, par exemple k(a + b) = ka + kb."},
+  {subject:"Mathématiques",term:"Factoriser",definition:"Transformer une somme en produit, par exemple ka + kb = k(a + b)."},
+  {subject:"Mathématiques",term:"Réduire",definition:"Regrouper les termes de même famille dans une expression."},
+  {subject:"Mathématiques",term:"Pythagore",definition:"Théorème qui relie les trois côtés d'un triangle rectangle."},
+  {subject:"Mathématiques",term:"Application numérique",definition:"Remplacer les lettres d'une expression par des nombres puis calculer."},
+  {subject:"Français",term:"Comparaison",definition:"Rapprocher deux éléments en utilisant un outil comme « comme » ou « tel »."},
+  {subject:"Français",term:"Métaphore",definition:"Rapprocher deux éléments sans outil de comparaison."},
+  {subject:"Français",term:"Personnification",definition:"Attribuer des caractéristiques humaines à un animal ou un objet."},
+  {subject:"Français",term:"Métonymie",definition:"Remplacer un mot par un autre qui lui est lié par une relation logique."},
+  {subject:"Français",term:"Présent d'habitude",definition:"Présent qui exprime une action répétée, par exemple « chaque jour »."},
+  {subject:"Histoire-Géo-EMC",term:"Armistice",definition:"Accord qui arrête les combats, signé le 11 novembre 1918 pour la Première Guerre mondiale."},
+  {subject:"Histoire-Géo-EMC",term:"Axe",definition:"Camp de la Seconde Guerre mondiale comprenant notamment l'Allemagne nazie, l'Italie fasciste et le Japon."},
+  {subject:"Histoire-Géo-EMC",term:"Shoah",definition:"Génocide des Juifs d'Europe par les nazis."},
+  {subject:"Histoire-Géo-EMC",term:"Médiane",definition:"Valeur du milieu d'une série rangée dans l'ordre."},
+  {subject:"Histoire-Géo-EMC",term:"Étendue",definition:"Différence entre la valeur maximale et la valeur minimale d'une série."},
+  {subject:"Physique-Chimie",term:"Atome",definition:"Particule qui constitue la matière et dont le noyau est entouré d'électrons."},
+  {subject:"Physique-Chimie",term:"Molécule",definition:"Assemblage de plusieurs atomes."},
+  {subject:"Physique-Chimie",term:"Ion positif",definition:"Atome ou groupe d'atomes qui a perdu un ou plusieurs électrons."},
+  {subject:"Physique-Chimie",term:"Électron",definition:"Particule de charge négative située autour du noyau."},
+  {subject:"Physique-Chimie",term:"Formule chimique",definition:"Écriture qui indique les éléments et le nombre d'atomes d'une molécule."},
+  {subject:"SVT",term:"Leucocyte",definition:"Nom donné aux globules blancs qui participent aux défenses de l'organisme."},
+  {subject:"SVT",term:"Phagocyte",definition:"Type de leucocyte capable d'engloutir puis de digérer certains microbes."},
+  {subject:"SVT",term:"Phagocytose",definition:"Étapes par lesquelles un phagocyte engloutit, digère et élimine les débris d'un microbe."},
+  {subject:"SVT",term:"Antigène",definition:"Élément reconnu spécifiquement par le système immunitaire."},
+  {subject:"SVT",term:"Anticorps",definition:"Molécule produite par les lymphocytes B et qui se fixe sur un antigène correspondant."},
+  {subject:"SVT",term:"Lymphocyte mémoire",definition:"Cellule qui persiste après une infection ou vaccination et aide à répondre plus rapidement au même antigène."},
+  {subject:"Technologie",term:"Algorithme",definition:"Suite ordonnée d'instructions qui décrit les étapes pour résoudre un problème."},
+  {subject:"Technologie",term:"Objet technique",definition:"Objet conçu ou fabriqué pour répondre à un besoin."},
+  {subject:"Technologie",term:"Besoin",definition:"Fonction ou attente à laquelle un objet technique doit répondre."},
+  {subject:"Technologie",term:"Capteur",definition:"Élément qui recueille une information sur l'environnement ou un système."},
+  {subject:"Technologie",term:"Instruction",definition:"Ordre précis qui constitue une étape d'un algorithme ou d'un programme."}
 ];
 let data=JSON.parse(localStorage.getItem("revisionData")||'{"right":0,"total":0,"tasks":[]}');
 function save(){localStorage.setItem("revisionData",JSON.stringify(data));updateStats()}
@@ -224,8 +296,7 @@ function moveFlash(step){
   if(!count)return;
   flashIndex=(flashIndex+step+count)%count;flashRevealed=false;renderFlash();
 }
-let gamesInitialized=false,activeCrosswordWord=0;
-const crosswordRows=13,crosswordColumns=15;
+let gamesInitialized=false,activeCrosswordWord=0,crosswordRows=0,crosswordColumns=0;
 function getCrosswordCells(word){
   return Array.from(word.word,(_,index)=>({
     row:word.row+(word.direction==="down"?index:0),
@@ -238,6 +309,11 @@ function initGames(){
   renderCrossword();
   renderMatching();
 }
+function selectGameSubject(){
+  activeCrosswordWord=0;
+  renderCrossword();
+  renderMatching();
+}
 function showGame(game){
   const crossword=game==="crossword";
   document.getElementById("crosswordPanel").classList.toggle("hidden",!crossword);
@@ -247,10 +323,14 @@ function showGame(game){
 }
 function renderCrossword(){
   const grid=document.getElementById("crosswordGrid");
+  crosswordWords=buildCrosswordWords(document.getElementById("gameSubject").value);
+  document.getElementById("crosswordTitle").textContent=`Mots croisés — ${document.getElementById("gameSubject").value}`;
   const cellLetters=new Map();
   const starts=new Map();
+  crosswordRows=0;crosswordColumns=0;
   crosswordWords.forEach((word,index)=>{
     word.cells=getCrosswordCells(word);
+    word.cells.forEach(cell=>{crosswordRows=Math.max(crosswordRows,cell.row+1);crosswordColumns=Math.max(crosswordColumns,cell.col+1)});
     starts.set(`${word.row},${word.col}`,index);
     word.cells.forEach((cell,letterIndex)=>{
       const key=`${cell.row},${cell.col}`;
@@ -259,6 +339,7 @@ function renderCrossword(){
       cellLetters.set(key,word.word[letterIndex]);
     });
   });
+  grid.style.setProperty("--crossword-columns",crosswordColumns);
   const orderedStarts=[...starts.keys()].sort((a,b)=>{
     const [ar,ac]=a.split(",").map(Number),[br,bc]=b.split(",").map(Number);
     return ar-br||ac-bc;
@@ -293,6 +374,41 @@ function renderCrossword(){
     button.addEventListener("click",()=>selectCrosswordWord(index));
     item.append(button);clues.append(item);
   });
+  document.getElementById("crosswordFeedback").textContent="";
+  document.getElementById("crosswordCorrections").replaceChildren();
+  document.getElementById("crosswordCorrections").classList.add("hidden");
+}
+function buildCrosswordWords(subject){
+  const entries=crosswordData[subject];
+  const anchors=[...entries].sort((a,b)=>b.word.length-a.word.length);
+  for(const anchor of anchors){
+    const verticals=entries.filter(entry=>entry!==anchor);
+    const crosses=[];
+    function findCrosses(index,usedColumns){
+      if(index===verticals.length)return true;
+      const vertical=verticals[index];
+      for(let anchorIndex=0;anchorIndex<anchor.word.length;anchorIndex++){
+        if(usedColumns.some(column=>Math.abs(column-anchorIndex)<2))continue;
+        for(let verticalIndex=0;verticalIndex<vertical.word.length;verticalIndex++){
+          if(anchor.word[anchorIndex]!==vertical.word[verticalIndex])continue;
+          crosses.push({entry:vertical,anchorIndex,verticalIndex});
+          if(findCrosses(index+1,[...usedColumns,anchorIndex]))return true;
+          crosses.pop();
+        }
+      }
+      return false;
+    }
+    if(!findCrosses(0,[]))continue;
+    const centerRow=Math.max(...verticals.map(entry=>entry.word.length));
+    const startCol=4;
+    return [
+      {...anchor,row:centerRow,col:startCol,direction:"across"},
+      ...crosses.map(({entry,anchorIndex,verticalIndex})=>({
+        ...entry,row:centerRow-verticalIndex,col:startCol+anchorIndex,direction:"down"
+      }))
+    ];
+  }
+  throw new Error(`Impossible de créer une grille de mots croisés pour ${subject}.`);
 }
 function setActiveCrosswordWord(row,col){
   if(crosswordWords[activeCrosswordWord]?.cells.some(cell=>cell.row===row&&cell.col===col))return;
@@ -335,9 +451,20 @@ function handleCrosswordKey(event){
 function checkCrossword(){
   const inputs=[...document.querySelectorAll("#crosswordGrid input")];
   let correctWords=0;
+  const corrections=document.getElementById("crosswordCorrections");
+  corrections.replaceChildren();
+  const title=document.createElement("h4");title.textContent="Corrigé des mots croisés";corrections.append(title);
+  const orderedStarts=[...new Set(crosswordWords.map(word=>`${word.row},${word.col}`))].sort((a,b)=>{
+    const [ar,ac]=a.split(",").map(Number),[br,bc]=b.split(",").map(Number);
+    return ar-br||ac-bc;
+  });
   crosswordWords.forEach(word=>{
     const answer=word.cells.map(cell=>document.querySelector(`#crosswordGrid input[data-row="${cell.row}"][data-col="${cell.col}"]`).value).join("");
     if(answer===word.word)correctWords++;
+    const number=orderedStarts.indexOf(`${word.row},${word.col}`)+1;
+    const solution=document.createElement("p");
+    solution.textContent=`${number}. ${answer===word.word?"Correct":"À corriger"} — ${word.word} : ${word.clue}`;
+    corrections.append(solution);
   });
   const expected=new Map();
   crosswordWords.forEach(word=>word.cells.forEach((cell,index)=>expected.set(`${cell.row},${cell.col}`,word.word[index])));
@@ -347,17 +474,22 @@ function checkCrossword(){
     cell.classList.toggle("wrong",input.value!==expected.get(key));
   });
   document.getElementById("crosswordFeedback").textContent=`${correctWords} mot${correctWords===1?"":"s"} correct${correctWords===1?"":"s"} sur ${crosswordWords.length}. Les cases vertes sont justes ; corrige les rouges.`;
+  corrections.classList.remove("hidden");
 }
 function resetCrossword(){
   document.querySelectorAll("#crosswordGrid input").forEach(input=>{input.value="";input.parentElement.classList.remove("correct","wrong")});
   document.getElementById("crosswordFeedback").textContent="";
+  document.getElementById("crosswordCorrections").replaceChildren();
+  document.getElementById("crosswordCorrections").classList.add("hidden");
   selectCrosswordWord(0);
 }
 function renderMatching(){
   const rows=document.getElementById("matchingRows");
   rows.replaceChildren();
-  const terms=matchingPairs.map(pair=>pair.term).sort((a,b)=>a.localeCompare(b,"fr"));
-  matchingPairs.forEach((pair,index)=>{
+  const subject=document.getElementById("gameSubject").value;
+  const pairs=matchingPairs.filter(pair=>pair.subject===subject);
+  const terms=pairs.map(pair=>pair.term).sort((a,b)=>a.localeCompare(b,"fr"));
+  pairs.forEach((pair,index)=>{
     const row=document.createElement("div");row.className="match-row";row.dataset.answer=pair.term;
     const definition=document.createElement("span");definition.textContent=pair.definition;
     const select=document.createElement("select");select.setAttribute("aria-label",`Terme correspondant à la définition ${index+1}`);
@@ -367,10 +499,15 @@ function renderMatching(){
     row.append(definition,select);rows.append(row);
   });
   document.getElementById("matchingFeedback").textContent="";
+  document.getElementById("matchingCorrections").replaceChildren();
+  document.getElementById("matchingCorrections").classList.add("hidden");
 }
 function checkMatching(){
   const rows=[...document.querySelectorAll("#matchingRows .match-row")];
   let correct=0,unanswered=0;
+  const corrections=document.getElementById("matchingCorrections");
+  corrections.replaceChildren();
+  const title=document.createElement("h4");title.textContent="Corrigé des associations";corrections.append(title);
   rows.forEach(row=>{
     const select=row.querySelector("select");
     const isCorrect=select.value===row.dataset.answer;
@@ -378,9 +515,13 @@ function checkMatching(){
     if(isCorrect)correct++;
     row.classList.toggle("correct",isCorrect);
     row.classList.toggle("wrong",!isCorrect);
+    const solution=document.createElement("p");
+    solution.textContent=`${isCorrect?"Correct":"À corriger"} — ${row.querySelector("span").textContent} Réponse : ${row.dataset.answer}.`;
+    corrections.append(solution);
   });
   const suffix=unanswered?` ${unanswered} réponse${unanswered===1?" reste":"s restent"} à choisir.`:"";
   document.getElementById("matchingFeedback").textContent=`${correct} bonne${correct===1?"":"s"} réponse${correct===1?"":"s"} sur ${rows.length}.${suffix}`;
+  corrections.classList.remove("hidden");
 }
 function renderTasks(){
   const list=document.getElementById("taskList");
