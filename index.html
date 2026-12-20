@@ -58,17 +58,19 @@ footer{max-width:1120px;margin:auto;padding:20px 22px 40px;color:var(--muted);fo
   <div class="section"><div class="section-head"><div><div class="eyebrow">TON SUIVI</div><h2>Un petit pas chaque jour</h2></div></div><div class="stats"><div class="stat"><strong id="statAnswers">0</strong><span>réponses justes</span></div><div class="stat"><strong id="statQuizzes">0</strong><span>questions tentées</span></div><div class="stat"><strong id="statTasks">0</strong><span>tâches terminées</span></div></div></div>
 </section>
 <section id="cours" class="page hidden">
-  <div class="eyebrow">FICHES DE RÉVISION</div><h2>Les cours</h2><p class="muted">Choisis une matière. Les fiches ci-dessous sont des rappels de départ à compléter avec ton cours et le programme de ta classe.</p>
+  <div class="eyebrow">FICHES DE RÉVISION</div><h2>Les cours</h2><p class="muted">Choisis ton niveau puis une matière pour afficher les notions à réviser.</p>
+  <label for="courseLevel">Mon niveau</label><select id="courseLevel" onchange="setRevisionLevel(this.value)"></select>
   <div class="toolbar" id="subjectTabs"></div><div id="courseContent" class="panel"></div>
-  <p class="notice">Conseil : vérifie toujours les notions avec ton professeur et ton programme officiel. Cette première version contient des fiches de démonstration, pas un cours complet.</p>
+  <p class="notice">Ces fiches sont des repères de révision : la progression peut varier selon les classes. Vérifie les notions avec ton professeur et ton programme.</p>
 </section>
 <section id="quiz" class="page hidden">
   <div class="eyebrow">ENTRAÎNEMENT</div><h2>Quiz rapide</h2><p class="muted">Réponds aux questions et découvre ton résultat immédiatement.</p>
-  <div class="toolbar"><select id="quizSubject" aria-label="Choisir une matière" onchange="startQuiz()"><option value="Toutes">Toutes les matières</option><option>Mathématiques</option><option>Français</option><option>Histoire-Géo-EMC</option><option>Physique-Chimie</option><option>SVT</option><option>Technologie</option></select></div>
+  <div class="toolbar"><select id="quizLevel" aria-label="Choisir un niveau" onchange="setRevisionLevel(this.value)"></select><select id="quizSubject" aria-label="Choisir une matière" onchange="startQuiz()"><option value="Toutes">Toutes les matières</option><option>Mathématiques</option><option>Français</option><option>Histoire-Géo-EMC</option><option>Physique-Chimie</option><option>SVT</option><option>Technologie</option></select></div>
   <div class="panel" id="quizBox"></div>
 </section>
 <section id="jeux" class="page hidden">
   <div class="eyebrow">APPRENDRE EN JOUANT</div><h2>Jeux de révision</h2><p class="muted">Choisis une matière, joue, puis valide tes réponses pour voir le corrigé.</p>
+  <label for="gameLevel">Niveau</label><select id="gameLevel" onchange="setRevisionLevel(this.value)"></select>
   <label for="gameSubject">Matière</label><select id="gameSubject" onchange="selectGameSubject()"><option>Mathématiques</option><option>Français</option><option>Histoire-Géo-EMC</option><option>Physique-Chimie</option><option>SVT</option><option>Technologie</option></select>
   <div class="toolbar"><button id="crosswordTab" class="pill active" onclick="showGame('crossword')">Mots croisés</button><button id="matchingTab" class="pill" onclick="showGame('matching')">Phrases à relier</button></div>
   <div id="crosswordPanel" class="panel">
@@ -86,11 +88,11 @@ footer{max-width:1120px;margin:auto;padding:20px 22px 40px;color:var(--muted);fo
     <p id="matchingFeedback" class="muted" aria-live="polite"></p>
     <div id="matchingCorrections" class="answer-key hidden" aria-live="polite"></div>
   </div>
-  <p class="notice">Les corrigés apparaissent après validation. Les notions correspondent aux fiches de cours disponibles dans chaque matière.</p>
+  <p class="notice">Les corrigés apparaissent après validation. Les mots croisés et les associations portent sur les notions du niveau choisi.</p>
 </section>
 <section id="cartes" class="page hidden">
   <div class="eyebrow">MÉMORISATION</div><h2>Flashcards</h2><p class="muted">Essaie de répondre dans ta tête, puis clique sur la carte pour afficher la réponse.</p>
-  <div class="toolbar"><select id="flashSubject" onchange="flashIndex=0;renderFlash()"><option value="Toutes">Toutes les matières</option><option>Mathématiques</option><option>Français</option><option>Histoire-Géo-EMC</option><option>Physique-Chimie</option><option>SVT</option><option>Technologie</option></select></div>
+  <div class="toolbar"><select id="flashLevel" aria-label="Choisir un niveau" onchange="setRevisionLevel(this.value)"></select><select id="flashSubject" onchange="flashIndex=0;renderFlash()"><option value="Toutes">Toutes les matières</option><option>Mathématiques</option><option>Français</option><option>Histoire-Géo-EMC</option><option>Physique-Chimie</option><option>SVT</option><option>Technologie</option></select></div>
   <div class="panel"><div class="muted" id="flashCount"></div><div class="flashcard" id="flashCard" onclick="flipFlash()"><strong>Chargement…</strong></div><div class="toolbar" style="justify-content:space-between"><button class="secondary" onclick="moveFlash(-1)">← Précédente</button><button class="primary" onclick="moveFlash(1)">Suivante →</button></div></div>
 </section>
 <section id="planning" class="page hidden">
@@ -113,6 +115,132 @@ const subjects={
 "Physique-Chimie":{icon:"⚗️",desc:"Matière, énergie et signaux",notes:[["Masse et volume","La masse mesure la quantité de matière et s'exprime souvent en kilogrammes (kg) ou grammes (g). Le volume mesure l'espace occupé."],["Atomes, molécules et matière","La matière est constituée de particules microscopiques. Un <strong>atome</strong> est une particule de matière ; une <strong>molécule</strong> est un assemblage de plusieurs atomes.<br><strong>Symboles :</strong> hydrogène H, oxygène O, carbone C, azote N, fer Fe, cuivre Cu, chlore Cl. Certains symboles comportent une majuscule suivie d'une minuscule.<br>Dans une formule, le petit chiffre en bas à droite indique le nombre d'atomes de l'élément (ex. H₂O : deux H et un O). Sans chiffre, il y a un atome de cet élément.<br><strong>Structure :</strong> le noyau contient des protons chargés positivement et des neutrons sans charge ; les électrons, chargés négativement, se trouvent autour du noyau. Un atome neutre possède autant de protons que d'électrons.<br><strong>Ion :</strong> atome ou groupe d'atomes qui a gagné ou perdu des électrons. Un ion positif a perdu des électrons ; un ion négatif en a gagné.<br><strong>États de la matière :</strong> un solide a une forme et un volume propres ; un liquide prend la forme de son récipient mais garde son volume ; un gaz occupe tout l'espace disponible."],["Circuit électrique","Dans un circuit en série, les dipôles sont placés les uns à la suite des autres. Un circuit doit être fermé pour que le courant circule."],["Vitesse","La vitesse moyenne se calcule avec la relation v = d ÷ t : distance divisée par durée."]]},
 "SVT":{icon:"🧬",desc:"Le vivant et l'environnement",notes:[["Cellule","La cellule est l'unité de base du vivant. Certains êtres vivants sont constitués d'une seule cellule, d'autres de nombreuses cellules."],["ADN","L'ADN porte une information génétique. Il est organisé en chromosomes dans le noyau des cellules humaines."],["Écosystème","Un écosystème comprend un milieu de vie, les êtres vivants qui l'occupent et les interactions entre eux."],["3e — Les réactions immunitaires","<strong>La première ligne de défense :</strong> la peau et les muqueuses forment des barrières qui limitent l'entrée des microbes. Si un micro-organisme franchit ces barrières, des leucocytes (globules blancs) interviennent.<br><strong>La phagocytose :</strong> certains leucocytes, les phagocytes, reconnaissent un microbe, l'entourent et l'engloutissent. Ils le digèrent ensuite et rejettent les débris. Cette réaction rapide et non spécifique participe à la réponse immunitaire innée.<br><strong>La réponse immunitaire adaptative :</strong> les lymphocytes reconnaissent des éléments spécifiques du microbe appelés antigènes. Les lymphocytes B produisent des anticorps qui se fixent sur l'antigène correspondant et facilitent la neutralisation ou l'élimination du microbe. Les lymphocytes T cytotoxiques détruisent certaines cellules infectées.<br><strong>La mémoire immunitaire :</strong> après une infection ou une vaccination, des lymphocytes mémoire persistent. Lors d'un nouveau contact avec le même antigène, la réponse est généralement plus rapide et plus efficace. La vaccination prépare ainsi le système immunitaire sans provoquer la maladie correspondante."]]},
 "Technologie":{icon:"💻",desc:"Objets et systèmes techniques",notes:[["Objet technique","Un objet technique est conçu ou fabriqué par l'être humain pour répondre à un besoin."],["Algorithme","Un algorithme est une suite ordonnée d'instructions permettant de résoudre un problème ou d'effectuer une tâche."]]}}
+const curriculum={
+"6e":{
+"Mathématiques":[
+{title:"Nombres entiers",body:"Les nombres entiers servent à dénombrer et à ordonner. Pour calculer, on respecte les priorités : parenthèses, multiplications et divisions, puis additions et soustractions."},
+{title:"Nombres décimaux",body:"Un nombre décimal s'écrit avec une partie entière et une partie décimale séparées par une virgule. Les chiffres après la virgule représentent les dixièmes, centièmes, millièmes…"},
+{title:"Fractions simples",body:"Une fraction partage une unité en parts égales : le dénominateur indique le nombre de parts et le numérateur le nombre de parts considérées. Une fraction peut aussi représenter un quotient."}
+],
+"Français":[
+{title:"Types de phrases",body:"Une phrase déclarative donne une information, une interrogative pose une question, une injonctive donne un ordre ou un conseil et une exclamative exprime une émotion."},
+{title:"Classes de mots",body:"Le nom désigne, le déterminant accompagne le nom, l'adjectif le précise, le verbe exprime une action ou un état et le pronom peut remplacer un nom ou un groupe nominal."},
+{title:"Récit et personnages",body:"Dans un récit, repère le narrateur, les personnages, le lieu et l'époque. Le narrateur raconte l'histoire ; il ne faut pas le confondre avec l'auteur."}
+],
+"Histoire-Géo-EMC":[
+{title:"Premiers États",body:"Les premières civilisations se développent près de grands fleuves. L'agriculture, les villes, l'écriture et l'organisation du pouvoir transforment les sociétés de l'Antiquité."},
+{title:"Monde grec",body:"Les Grecs de l'Antiquité vivent dans des cités indépendantes. Ils partagent des mythes, une langue et des sanctuaires, mais chaque cité possède ses propres institutions."},
+{title:"Habiter un espace",body:"Décrire un territoire, c'est identifier ses paysages, ses habitants, leurs activités et leurs déplacements. Une carte utilise un titre, une échelle, une orientation et une légende."}
+],
+"Physique-Chimie":[
+{title:"États de la matière",body:"La matière existe principalement à l'état solide, liquide ou gazeux. Lors d'un changement d'état, la nature de la substance reste la même : seule son organisation change."},
+{title:"Mélanges",body:"Un mélange homogène paraît uniforme ; un mélange hétérogène laisse distinguer plusieurs constituants. La décantation et la filtration peuvent séparer certains mélanges."},
+{title:"Circuits électriques",body:"Un circuit simple comporte un générateur, des dipôles et des fils conducteurs. Pour qu'un courant circule, le circuit doit former une boucle fermée."}
+],
+"SVT":[
+{title:"Biodiversité",body:"La biodiversité désigne la diversité des êtres vivants, des espèces et des écosystèmes. On peut comparer des milieux en observant les espèces qui y vivent."},
+{title:"Besoins des êtres vivants",body:"Les animaux ont besoin de matière et d'énergie pour vivre. Ils prélèvent dans leur milieu des aliments, de l'eau et du dioxygène selon leurs besoins."},
+{title:"Production de matière par les plantes",body:"Les plantes fabriquent leur matière organique en utilisant notamment de l'eau, des sels minéraux, du dioxyde de carbone et l'énergie lumineuse."}
+],
+"Technologie":[
+{title:"Besoin et fonction d'usage",body:"Un objet technique est conçu pour répondre à un besoin. La fonction d'usage décrit le service rendu, sans imposer une solution technique particulière."},
+{title:"Matériaux",body:"Les objets sont fabriqués avec des matériaux choisis selon leurs propriétés : masse, résistance, rigidité, conductivité ou aptitude à être recyclés."},
+{title:"Algorithme simple",body:"Un algorithme décrit une suite ordonnée d'instructions. On peut le représenter avec des étapes, des répétitions et des conditions simples."}
+]},
+"5e":{
+"Mathématiques":[
+{title:"Nombres relatifs",body:"Un nombre relatif peut être positif ou négatif. Sur une droite graduée, les nombres augmentent vers la droite ; la distance à zéro est la valeur absolue."},
+{title:"Opérations sur fractions",body:"Pour additionner ou soustraire des fractions, on les écrit avec un même dénominateur. Pour multiplier deux fractions, on multiplie les numérateurs entre eux et les dénominateurs entre eux."},
+{title:"Proportionnalité",body:"Deux grandeurs sont proportionnelles si l'on passe toujours de l'une à l'autre avec le même coefficient. Un tableau de proportionnalité aide à calculer une quatrième proportionnelle."}
+],
+"Français":[
+{title:"Récit d'aventures",body:"Un récit d'aventures met en scène un personnage confronté à des obstacles. Les actions, les descriptions et le point de vue du narrateur contribuent au suspense."},
+{title:"Temps du récit",body:"Dans un récit au passé, l'imparfait présente souvent le cadre ou une action qui dure ; le passé simple rapporte souvent les actions principales qui font avancer le récit."},
+{title:"Accords dans le groupe nominal",body:"Le déterminant, le nom et l'adjectif s'accordent en genre et en nombre. Pour vérifier un accord, repère le nom noyau et les mots qui s'y rapportent."}
+],
+"Histoire-Géo-EMC":[
+{title:"Société féodale",body:"Au Moyen Âge, les relations féodales reposent notamment sur des liens entre seigneurs et vassaux. La société est aussi structurée par le rôle de l'Église et le travail paysan."},
+{title:"Expansion de l'islam",body:"À partir du VIIe siècle, l'islam se diffuse dans de vastes territoires. Les villes, les échanges et les savoirs contribuent aux contacts entre les sociétés."},
+{title:"Risques et prévention",body:"Un risque associe un aléa et des populations ou des biens exposés. La prévention, l'information et l'aménagement réduisent la vulnérabilité des habitants."}
+],
+"Physique-Chimie":[
+{title:"Masse et volume",body:"La masse se mesure avec une balance, souvent en grammes ou kilogrammes. Le volume mesure l'espace occupé et peut s'exprimer en litres ou en mètres cubes."},
+{title:"Vitesse",body:"La vitesse moyenne se calcule par v = distance ÷ durée. Il faut utiliser des unités compatibles et préciser l'unité du résultat, par exemple m/s ou km/h."},
+{title:"Propagation de la lumière",body:"Dans un milieu transparent et homogène, la lumière se propage en ligne droite. Un objet opaque peut former une ombre lorsqu'il intercepte la lumière."}
+],
+"SVT":[
+{title:"Nutrition des animaux",body:"Les aliments sont transformés au cours de la digestion en nutriments qui peuvent passer dans le sang. Les organes utilisent ces nutriments et le dioxygène."},
+{title:"Reproduction sexuée",body:"La reproduction sexuée implique généralement une cellule reproductrice mâle et une cellule reproductrice femelle. Leur rencontre forme une cellule-œuf à l'origine d'un nouvel individu."},
+{title:"Écosystèmes",body:"Un écosystème comprend un milieu, les êtres vivants qui l'occupent et leurs interactions. Les relations alimentaires transfèrent de la matière et de l'énergie."}
+],
+"Technologie":[
+{title:"Chaîne d'énergie",body:"Une chaîne d'énergie décrit comment un système reçoit, distribue, convertit et transmet l'énergie nécessaire à son fonctionnement."},
+{title:"Chaîne d'information",body:"Un système peut acquérir une information avec un capteur, la traiter avec une commande puis transmettre un ordre à un actionneur."},
+{title:"Conception et représentation",body:"Un croquis ou un modèle numérique aide à communiquer une idée et à tester une solution avant de fabriquer un objet."}
+]},
+"4e":{
+"Mathématiques":[
+{title:"Puissances",body:"Une puissance simplifie l'écriture d'un produit de facteurs identiques : aⁿ signifie que a est multiplié par lui-même n fois. Les puissances de 10 facilitent l'écriture de grands nombres."},
+{title:"Calcul littéral",body:"Développer consiste à transformer un produit en somme ; réduire consiste à regrouper les termes semblables. Une équation est une égalité que l'on cherche à rendre vraie."},
+{title:"Théorème de Pythagore",body:"Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés. La réciproque permet de tester si un triangle est rectangle."}
+],
+"Français":[
+{title:"Conditionnel présent",body:"Le conditionnel présent se forme avec le radical du futur et les terminaisons de l'imparfait. Il peut exprimer une hypothèse, un souhait ou une demande polie."},
+{title:"Proposition subordonnée",body:"Une proposition subordonnée dépend d'une proposition principale. Elle est souvent introduite par un mot subordonnant et précise le sens de la phrase."},
+{title:"Argumenter",body:"Pour défendre une opinion, on formule une thèse et on l'appuie par des arguments et des exemples. Les connecteurs logiques rendent le raisonnement plus clair."}
+],
+"Histoire-Géo-EMC":[
+{title:"Révolution française",body:"La Révolution française commence en 1789 et transforme l'organisation politique et sociale. La Déclaration des droits de l'homme et du citoyen affirme des principes nouveaux."},
+{title:"Industrialisation",body:"Au XIXe siècle, les progrès techniques et l'usage de nouvelles sources d'énergie développent les usines et les transports. Les villes et le monde du travail changent profondément."},
+{title:"Mobilités humaines",body:"Les migrations peuvent être liées au travail, aux études, aux conflits ou aux conditions environnementales. Les parcours et les effets varient selon les personnes et les territoires."}
+],
+"Physique-Chimie":[
+{title:"Atomes et molécules",body:"Une molécule est constituée d'atomes. Une formule chimique indique les éléments présents et les indices précisent le nombre d'atomes de chaque élément."},
+{title:"Transformations chimiques",body:"Lors d'une transformation chimique, des réactifs sont consommés et des produits apparaissent. Les atomes se réorganisent : ils ne disparaissent pas."},
+{title:"Énergie électrique",body:"La puissance électrique se calcule avec P = U × I. L'énergie transférée dépend de la puissance et de la durée : E = P × t, avec des unités cohérentes."}
+],
+"SVT":[
+{title:"Climat et météorologie",body:"La météorologie décrit le temps à court terme ; le climat correspond aux conditions moyennes observées sur de longues périodes. Les activités humaines modifient le climat actuel."},
+{title:"Information génétique",body:"L'information génétique est portée par l'ADN, organisé en chromosomes dans les cellules. Les caractères observables dépendent de l'information génétique et de l'environnement."},
+{title:"Activité interne de la Terre",body:"Les séismes et le volcanisme témoignent de l'activité interne de la Terre. La répartition de ces phénomènes s'explique en partie par les mouvements des plaques lithosphériques."}
+],
+"Technologie":[
+{title:"Capteurs et actionneurs",body:"Un capteur acquiert une information sur l'environnement ou le système. Un actionneur réalise une action, par exemple produire un mouvement ou émettre un signal."},
+{title:"Programmer un système",body:"Un programme traduit un algorithme en instructions exécutables. Des conditions et des répétitions permettent d'adapter le comportement d'un système."},
+{title:"Réseaux numériques",body:"Un réseau relie des équipements afin d'échanger des données. Les informations sont transmises selon des règles de communication et nécessitent une protection adaptée."}
+]},
+"3e":{
+"Mathématiques":[
+{title:"Théorème de Thalès",body:"Dans une configuration de droites parallèles, le théorème de Thalès établit l'égalité de rapports de longueurs. Il permet de calculer une longueur ou de vérifier un alignement avec la réciproque."},
+{title:"Équations",body:"Résoudre une équation, c'est trouver les valeurs de l'inconnue qui rendent l'égalité vraie. On effectue la même opération sur les deux membres pour isoler l'inconnue."},
+{title:"Fonctions",body:"Une fonction associe à un nombre de départ un nombre d'arrivée. On peut lire une image ou un antécédent dans une formule, un tableau ou un graphique."}
+],
+"Français":[
+{title:"Analyse de phrase",body:"Une phrase complexe contient plusieurs propositions. Repère les verbes conjugués, puis distingue propositions indépendantes, coordonnées et subordonnées."},
+{title:"Argumentation",body:"Un texte argumentatif défend une thèse avec des arguments, des exemples et des connecteurs logiques. Il faut distinguer le fait vérifiable de l'opinion."},
+{title:"Brevet : rédaction",body:"Une rédaction réussie répond au sujet, organise ses idées en paragraphes et relit la syntaxe, les accords et la ponctuation. Un brouillon aide à construire un plan."}
+],
+"Histoire-Géo-EMC":[
+{title:"Première Guerre mondiale",body:"De 1914 à 1918, la guerre mobilise soldats et civils. La guerre de tranchées, la violence de masse et le génocide des Arméniens marquent le conflit."},
+{title:"Seconde Guerre mondiale",body:"De 1939 à 1945, le conflit oppose l'Axe aux Alliés et devient une guerre d'anéantissement. La Shoah est le génocide des Juifs d'Europe organisé par les nazis."},
+{title:"Guerre froide",body:"Après 1945, les États-Unis et l'URSS s'opposent sans affrontement militaire direct entre eux. La division de l'Europe et la chute du mur de Berlin en 1989 sont des repères importants."}
+],
+"Physique-Chimie":[
+{title:"Ions et solutions",body:"Un ion est un atome ou groupe d'atomes qui a gagné ou perdu des électrons. Une solution ionique conduit le courant grâce au déplacement de ses ions."},
+{title:"Énergie et puissance",body:"La puissance mesure la rapidité d'un transfert d'énergie. L'énergie consommée dépend de la puissance de l'appareil et de sa durée d'utilisation."},
+{title:"Mouvement et forces",body:"Une action mécanique peut modifier le mouvement ou déformer un objet. Une force se représente par un segment fléché indiquant direction, sens et valeur."}
+],
+"SVT":[
+{title:"Réactions immunitaires",body:"Les leucocytes participent aux défenses de l'organisme : les phagocytes réalisent la phagocytose, tandis que des lymphocytes assurent une réponse spécifique. Des lymphocytes mémoire expliquent l'efficacité de la vaccination."},
+{title:"Génétique et hérédité",body:"Les caractères héréditaires sont liés à l'information portée par l'ADN. La reproduction sexuée associe des informations génétiques des deux parents et crée de la diversité."},
+{title:"Évolution du vivant",body:"Les populations évoluent au fil des générations. La sélection naturelle favorise, dans un environnement donné, les caractères qui contribuent à la survie et à la reproduction."}
+],
+"Technologie":[
+{title:"Projet technique",body:"Un projet technique part d'un besoin et d'un cahier des charges. On imagine, compare, modélise et teste des solutions avant de retenir un prototype."},
+{title:"Réseaux et données",body:"Les réseaux numériques transmettent des données entre appareils. Il est important de protéger les informations personnelles et d'adopter des usages responsables."},
+{title:"Cycle de vie d'un objet",body:"Le cycle de vie d'un produit comprend l'extraction des matières, la fabrication, le transport, l'utilisation et la fin de vie. Réparer et recycler peuvent limiter certains impacts."}
+]}
+};
 const questions=[
 { s:"Mathématiques",q:"Dans un triangle rectangle, quel théorème relie les longueurs des trois côtés ?",a:["Théorème de Thalès","Théorème de Pythagore","Théorème de Fermat"],c:1,e:"Le théorème de Pythagore relie l'hypoténuse et les deux autres côtés."},
 { s:"Mathématiques",q:"Combien vaut 25 % de 80 ?",a:["10","20","25"],c:1,e:"25 % correspond à un quart : 80 ÷ 4 = 20."},
@@ -253,14 +381,52 @@ const matchingPairs=[
 ];
 let data=JSON.parse(localStorage.getItem("revisionData")||'{"right":0,"total":0,"tasks":[]}');
 function save(){localStorage.setItem("revisionData",JSON.stringify(data));updateStats()}
-function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));if(id==="cours")renderCourses();if(id==="quiz")startQuiz();if(id==="cartes")renderFlash();if(id==="jeux")initGames();if(id==="planning")renderTasks();updateStats();window.scrollTo({top:0,behavior:"smooth"})}
+function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));renderLevelSelectors();if(id==="cours")renderCourses();if(id==="quiz")startQuiz();if(id==="cartes")renderFlash();if(id==="jeux")initGames();if(id==="planning")renderTasks();updateStats();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 function openSubject(s){showPage("cours");selectedSubject=s;renderCourses()}
+const revisionLevels=["6e","5e","4e","3e"];
+let activeLevel="3e";
+function renderLevelSelectors(){
+  ["courseLevel","quizLevel","gameLevel","flashLevel"].forEach(id=>{
+    const select=document.getElementById(id);
+    if(!select)return;
+    select.innerHTML=revisionLevels.map(level=>`<option value="${level}">${level}</option>`).join("");
+    select.value=activeLevel;
+  });
+}
+function setRevisionLevel(level){
+  if(!revisionLevels.includes(level))return;
+  activeLevel=level;
+  renderLevelSelectors();
+  renderCourses();
+  startQuiz();
+  flashIndex=0;flashRevealed=false;renderFlash();
+  if(gamesInitialized)selectGameSubject();
+}
 let selectedSubject="Mathématiques";
 const immunityMindMap=`<figure class="mindmap"><figcaption>Carte mentale — les réactions immunitaires</figcaption><svg viewBox="0 0 760 330" role="img" aria-labelledby="immunityMapTitle immunityMapDescription"><title id="immunityMapTitle">Les réactions immunitaires</title><desc id="immunityMapDescription">Les barrières et les phagocytes participent à la réponse innée ; les lymphocytes et les anticorps à la réponse adaptative ; la mémoire immunitaire explique l'intérêt de la vaccination.</desc><path class="branch" d="M280 150 L220 95 M280 185 L220 235 M480 150 L540 95 M480 185 L540 235"/><rect class="node" x="20" y="52" width="205" height="82" rx="14"/><text x="122" y="82" text-anchor="middle"><tspan x="122">Barrières</tspan><tspan x="122" dy="23">Peau • muqueuses</tspan></text><rect class="node" x="20" y="198" width="205" height="82" rx="14"/><text x="122" y="228" text-anchor="middle"><tspan x="122">Phagocytose</tspan><tspan x="122" dy="23">Leucocytes engloutissent</tspan><tspan x="122" dy="19">et digèrent les microbes</tspan></text><rect class="center" x="280" y="125" width="200" height="82" rx="20"/><text class="center-text" x="380" y="160" text-anchor="middle"><tspan x="380">RÉACTIONS</tspan><tspan x="380" dy="23">IMMUNITAIRES</tspan></text><rect class="node" x="535" y="40" width="205" height="105" rx="14"/><text x="637" y="68" text-anchor="middle"><tspan x="637">Réponse adaptative</tspan><tspan x="637" dy="22">LB → anticorps</tspan><tspan x="637" dy="19">LT → cellules infectées</tspan></text><rect class="node" x="535" y="198" width="205" height="82" rx="14"/><text x="637" y="228" text-anchor="middle"><tspan x="637">Mémoire immunitaire</tspan><tspan x="637" dy="23">Vaccination → réponse</tspan><tspan x="637" dy="19">plus rapide ensuite</tspan></text></svg></figure>`;
-function renderCourses(){document.getElementById("subjectTabs").innerHTML=Object.keys(subjects).map(s=>`<button class="pill ${s===selectedSubject?'active':''}" onclick="selectedSubject='${s}';renderCourses()">${subjects[s].icon} ${s}</button>`).join("");let x=subjects[selectedSubject];document.getElementById("courseContent").innerHTML=`<div class="subject"><div class="symbol">${x.icon}</div><div><h3>${selectedSubject}</h3><span class="muted">${x.desc}</span></div></div>`+x.notes.map(n=>`<div style="border-top:1px solid var(--line);margin-top:17px;padding-top:15px"><h3>${n[0]}</h3><p class="muted">${n[1]}</p></div>`).join("")+(selectedSubject==="SVT"?immunityMindMap:"")}
+function renderCourses(){
+  renderLevelSelectors();
+  document.getElementById("subjectTabs").innerHTML=Object.keys(subjects).map(s=>`<button class="pill ${s===selectedSubject?'active':''}" onclick="selectedSubject='${s}';renderCourses()">${subjects[s].icon} ${s}</button>`).join("");
+  const subject=subjects[selectedSubject],lessons=curriculum[activeLevel][selectedSubject];
+  const currentLessons=lessons.map(lesson=>`<div style="border-top:1px solid var(--line);margin-top:17px;padding-top:15px"><h3>${lesson.title}</h3><p class="muted">${lesson.body}</p></div>`).join("");
+  const legacyNotes=activeLevel==="3e"?`<h3 style="margin-top:24px">Autres fiches déjà disponibles</h3>`+subject.notes.map(note=>`<div style="border-top:1px solid var(--line);margin-top:17px;padding-top:15px"><h3>${note[0]}</h3><p class="muted">${note[1]}</p></div>`).join("")+(selectedSubject==="SVT"?immunityMindMap:""):"";
+  document.getElementById("courseContent").innerHTML=`<div class="subject"><div class="symbol">${subject.icon}</div><div><h3>${selectedSubject} — ${activeLevel}</h3><span class="muted">${subject.desc}</span></div></div><h3 style="margin-top:20px">Notions à réviser</h3>${currentLessons}${legacyNotes}`;
+}
 let quizList=[],quizPos=0,quizLocked=false;
-function startQuiz(){let s=document.getElementById("quizSubject").value;quizList=questions.filter(q=>s==="Toutes"||q.s===s);quizPos=0;quizLocked=false;renderQuestion()}
+function getCurriculumQuestions(){
+  return Object.entries(curriculum[activeLevel]).flatMap(([subject,lessons])=>lessons.map((lesson,index)=>{
+    const answers=lessons.map(item=>item.title);
+    [answers[0],answers[index]]=[answers[index],answers[0]];
+    return{s:subject,q:`Quelle notion correspond à cette définition ? ${lesson.body}`,a:answers,c:index,e:`${lesson.title} : ${lesson.body}`,level:activeLevel};
+  }));
+}
+function startQuiz(){
+  const subject=document.getElementById("quizSubject").value;
+  const existing=activeLevel==="3e"?questions.filter(q=>subject==="Toutes"||q.s===subject):[];
+  const newQuestions=getCurriculumQuestions().filter(q=>subject==="Toutes"||q.s===subject);
+  quizList=[...existing,...newQuestions];quizPos=0;quizLocked=false;renderQuestion();
+}
 function renderQuestion(){
   const box=document.getElementById("quizBox");
   if(quizPos>=quizList.length){box.innerHTML=`<h3>Quiz terminé !</h3><p class="muted">Bravo pour ton entraînement. Tu peux recommencer pour progresser.</p><button class="primary" onclick="startQuiz()">Recommencer</button>`;return}
@@ -282,7 +448,8 @@ function answerQuestion(index){
 let flashIndex=0,flashRevealed=false;
 function renderFlash(){
   const subject=document.getElementById("flashSubject").value;
-  const visibleCards=cards.filter(card=>subject==="Toutes"||card[0]===subject);
+  const levelCards=Object.entries(curriculum[activeLevel]).flatMap(([name,lessons])=>lessons.map(lesson=>[name,lesson.title,lesson.body,activeLevel]));
+  const visibleCards=[...cards.filter(card=>!card[3]&&activeLevel==="3e"),...levelCards].filter(card=>subject==="Toutes"||card[0]===subject);
   const card=document.getElementById("flashCard");
   if(!visibleCards.length){document.getElementById("flashCount").textContent="Aucune carte pour cette matière.";card.innerHTML="<strong>Aucune flashcard</strong>";return}
   flashIndex=(flashIndex+visibleCards.length)%visibleCards.length;
@@ -292,7 +459,8 @@ function renderFlash(){
 function flipFlash(){flashRevealed=!flashRevealed;renderFlash()}
 function moveFlash(step){
   const subject=document.getElementById("flashSubject").value;
-  const count=cards.filter(card=>subject==="Toutes"||card[0]===subject).length;
+  const levelCards=Object.entries(curriculum[activeLevel]).flatMap(([name,lessons])=>lessons.map(lesson=>[name,lesson.title,lesson.body,activeLevel]));
+  const count=[...cards.filter(card=>!card[3]&&activeLevel==="3e"),...levelCards].filter(card=>subject==="Toutes"||card[0]===subject).length;
   if(!count)return;
   flashIndex=(flashIndex+step+count)%count;flashRevealed=false;renderFlash();
 }
@@ -324,7 +492,7 @@ function showGame(game){
 function renderCrossword(){
   const grid=document.getElementById("crosswordGrid");
   crosswordWords=buildCrosswordWords(document.getElementById("gameSubject").value);
-  document.getElementById("crosswordTitle").textContent=`Mots croisés — ${document.getElementById("gameSubject").value}`;
+  document.getElementById("crosswordTitle").textContent=`Mots croisés — ${document.getElementById("gameSubject").value} (${activeLevel})`;
   const cellLetters=new Map();
   const starts=new Map();
   crosswordRows=0;crosswordColumns=0;
@@ -379,34 +547,40 @@ function renderCrossword(){
   document.getElementById("crosswordCorrections").classList.add("hidden");
 }
 function buildCrosswordWords(subject){
-  const entries=crosswordData[subject];
-  const anchors=[...entries].sort((a,b)=>b.word.length-a.word.length);
-  for(const anchor of anchors){
-    const verticals=entries.filter(entry=>entry!==anchor);
-    const crosses=[];
-    function findCrosses(index,usedColumns){
-      if(index===verticals.length)return true;
-      const vertical=verticals[index];
-      for(let anchorIndex=0;anchorIndex<anchor.word.length;anchorIndex++){
-        if(usedColumns.some(column=>Math.abs(column-anchorIndex)<2))continue;
-        for(let verticalIndex=0;verticalIndex<vertical.word.length;verticalIndex++){
-          if(anchor.word[anchorIndex]!==vertical.word[verticalIndex])continue;
-          crosses.push({entry:vertical,anchorIndex,verticalIndex});
-          if(findCrosses(index+1,[...usedColumns,anchorIndex]))return true;
-          crosses.pop();
+  const lessons=curriculum[activeLevel][subject];
+  const lessonEntries=lessons.map(lesson=>({
+    word:lesson.title.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,""),
+    clue:lesson.body.replace(/<[^>]*>/g,"").slice(0,150)
+  }));
+  for(const entries of [lessonEntries,crosswordData[subject]]){
+    const anchors=[...entries].sort((a,b)=>b.word.length-a.word.length);
+    for(const anchor of anchors){
+      const verticals=entries.filter(entry=>entry!==anchor);
+      const crosses=[];
+      function findCrosses(index,usedColumns){
+        if(index===verticals.length)return true;
+        const vertical=verticals[index];
+        for(let anchorIndex=0;anchorIndex<anchor.word.length;anchorIndex++){
+          if(usedColumns.some(column=>Math.abs(column-anchorIndex)<2))continue;
+          for(let verticalIndex=0;verticalIndex<vertical.word.length;verticalIndex++){
+            if(anchor.word[anchorIndex]!==vertical.word[verticalIndex])continue;
+            crosses.push({entry:vertical,anchorIndex,verticalIndex});
+            if(findCrosses(index+1,[...usedColumns,anchorIndex]))return true;
+            crosses.pop();
+          }
         }
+        return false;
       }
-      return false;
+      if(!findCrosses(0,[]))continue;
+      const centerRow=Math.max(...verticals.map(entry=>entry.word.length));
+      const startCol=4;
+      return [
+        {...anchor,row:centerRow,col:startCol,direction:"across"},
+        ...crosses.map(({entry,anchorIndex,verticalIndex})=>({
+          ...entry,row:centerRow-verticalIndex,col:startCol+anchorIndex,direction:"down"
+        }))
+      ];
     }
-    if(!findCrosses(0,[]))continue;
-    const centerRow=Math.max(...verticals.map(entry=>entry.word.length));
-    const startCol=4;
-    return [
-      {...anchor,row:centerRow,col:startCol,direction:"across"},
-      ...crosses.map(({entry,anchorIndex,verticalIndex})=>({
-        ...entry,row:centerRow-verticalIndex,col:startCol+anchorIndex,direction:"down"
-      }))
-    ];
   }
   throw new Error(`Impossible de créer une grille de mots croisés pour ${subject}.`);
 }
@@ -487,8 +661,10 @@ function renderMatching(){
   const rows=document.getElementById("matchingRows");
   rows.replaceChildren();
   const subject=document.getElementById("gameSubject").value;
-  const pairs=matchingPairs.filter(pair=>pair.subject===subject);
-  const terms=pairs.map(pair=>pair.term).sort((a,b)=>a.localeCompare(b,"fr"));
+  const lessons=curriculum[activeLevel][subject];
+  const pairs=lessons.map(lesson=>({term:lesson.title,definition:lesson.body}));
+  if(activeLevel==="3e")pairs.push(...matchingPairs.filter(pair=>pair.subject===subject));
+  const terms=[...new Set(pairs.map(pair=>pair.term))].sort((a,b)=>a.localeCompare(b,"fr"));
   pairs.forEach((pair,index)=>{
     const row=document.createElement("div");row.className="match-row";row.dataset.answer=pair.term;
     const definition=document.createElement("span");definition.textContent=pair.definition;
