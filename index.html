@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f8fa">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Les Révisions du Collège — Objectif Brevet</title>
 <style>
 :root{--bg:#f6f7f9;--paper:#fff;--ink:#202632;--muted:#687181;--line:#e6e9ee;--accent:#465d82;--soft:#edf1f7;--good:#e7f4ec;--bad:#faeaea;--radius:18px}
@@ -42,7 +45,7 @@ footer{max-width:1120px;margin:auto;padding:20px 22px 40px;color:var(--muted);fo
 <main>
 <section id="accueil" class="page">
   <div class="hero">
-    <div><div class="eyebrow">APPRENDRE • S'ENTRAÎNER • PROGRESSER</div><h1>Révise à ton rythme.</h1><p>Tes révisions du collège réunies au même endroit : cours essentiels, quiz, flashcards et organisation pour préparer le brevet sereinement.</p><button class="primary" onclick="showPage('cours')">Commencer à réviser</button></div>
+    <div><div class="eyebrow">APPRENDRE • S'ENTRAÎNER • PROGRESSER</div><h1>Révise à ton rythme.</h1><p>Tes révisions du collège réunies au même endroit : cours essentiels, quiz, flashcards et organisation pour préparer le brevet sereinement.</p><label for="homeLevel">Mon niveau</label><select id="homeLevel" onchange="setRevisionLevel(this.value)"></select><div class="toolbar"><button class="primary" onclick="showPage('cours')">Commencer à réviser</button></div></div>
     <div class="hero-box"><span>TON ESPACE DE RÉVISION</span><strong id="homeScore">0</strong><span>bonne(s) réponse(s) enregistrée(s)</span><div class="progress" style="margin-top:17px"><span id="homeProgress"></span></div></div>
   </div>
   <div class="section"><div class="section-head"><div><div class="eyebrow">LES MATIÈRES</div><h2>Par quoi on commence ?</h2></div></div>
@@ -385,9 +388,9 @@ function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 function openSubject(s){showPage("cours");selectedSubject=s;renderCourses()}
 const revisionLevels=["6e","5e","4e","3e"];
-let activeLevel="3e";
+let activeLevel=localStorage.getItem("revisionLevel")||"3e";
 function renderLevelSelectors(){
-  ["courseLevel","quizLevel","gameLevel","flashLevel"].forEach(id=>{
+  ["homeLevel","courseLevel","quizLevel","gameLevel","flashLevel"].forEach(id=>{
     const select=document.getElementById(id);
     if(!select)return;
     select.innerHTML=revisionLevels.map(level=>`<option value="${level}">${level}</option>`).join("");
@@ -397,6 +400,7 @@ function renderLevelSelectors(){
 function setRevisionLevel(level){
   if(!revisionLevels.includes(level))return;
   activeLevel=level;
+  localStorage.setItem("revisionLevel",level);
   renderLevelSelectors();
   renderCourses();
   startQuiz();
@@ -416,9 +420,8 @@ function renderCourses(){
 let quizList=[],quizPos=0,quizLocked=false;
 function getCurriculumQuestions(){
   return Object.entries(curriculum[activeLevel]).flatMap(([subject,lessons])=>lessons.map((lesson,index)=>{
-    const answers=lessons.map(item=>item.title);
-    [answers[0],answers[index]]=[answers[index],answers[0]];
-    return{s:subject,q:`Quelle notion correspond à cette définition ? ${lesson.body}`,a:answers,c:index,e:`${lesson.title} : ${lesson.body}`,level:activeLevel};
+    const answers=[lesson.title,...lessons.filter(item=>item!==lesson).map(item=>item.title)];
+    return{s:subject,q:`Quelle notion correspond à cette définition ? ${lesson.body}`,a:answers,c:0,e:`${lesson.title} : ${lesson.body}`,level:activeLevel};
   }));
 }
 function startQuiz(){
@@ -712,6 +715,7 @@ function renderTasks(){
     text.textContent=task.text;
     row.append(checkbox,text);list.append(row);
   });
+  renderLevelSelectors();
   updateStats();
 }
 function addTask(){
